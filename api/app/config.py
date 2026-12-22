@@ -21,7 +21,7 @@ def _parse_origins(raw: str) -> list[str]:
 class Settings:
     llm_mode: str = os.getenv("LLM_MODE", "live").strip().lower()
     llm_base_url: str = os.getenv("LLM_BASE_URL", "http://localhost:11434").strip().rstrip("/")
-    llm_model: str = os.getenv("LLM_MODEL", "qwen3:14b").strip()
+    llm_model: str = os.getenv("LLM_MODEL", "qwen3:8b").strip()
     llm_num_ctx: int = int(os.getenv("LLM_NUM_CTX", "8192"))
     llm_timeout_seconds: float = float(os.getenv("LLM_TIMEOUT_SECONDS", "90.0"))
     review_fee: float = float(os.getenv("REVIEW_FEE", "15.0"))
@@ -36,7 +36,7 @@ def get_settings() -> Settings:
     return Settings(
         llm_mode=os.getenv("LLM_MODE", "live").strip().lower(),
         llm_base_url=os.getenv("LLM_BASE_URL", "http://localhost:11434").strip().rstrip("/"),
-        llm_model=os.getenv("LLM_MODEL", "qwen3:14b").strip(),
+        llm_model=os.getenv("LLM_MODEL", "qwen3:8b").strip(),
         llm_num_ctx=int(os.getenv("LLM_NUM_CTX", "8192")),
         llm_timeout_seconds=float(os.getenv("LLM_TIMEOUT_SECONDS", "90.0")),
         review_fee=float(os.getenv("REVIEW_FEE", "15.0")),
