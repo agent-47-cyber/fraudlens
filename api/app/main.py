@@ -16,7 +16,7 @@ from shared.features import SIMULATED_DATA_NOTICE
 
 from .audit import AuditStore
 from .config import Settings, get_settings
-from .investigator import investigate_case, load_saved_reports
+from .investigator import investigate_case, investigate_case_stream, load_saved_reports
 from .schemas import (
     AuditEntry,
     DecisionRequest,
@@ -174,6 +174,31 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
             return investigate_case(engine, cfg, payload.case_id, requested_mode=payload.mode)
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    @app.get("/investigate/{case_id}/stream")
+    async def investigate_stream(
+        case_id: str,
+        request: Request,
+        mode: str | None = Query(default=None, pattern="^(live|saved|template)$"),
+    ):
+        client_ip = request.client.host if request.client else "unknown"
+        if not limiter.allow(client_ip):
+            return JSONResponse(
+                status_code=429,
+                content={
+                    "detail": (
+                        f"Rate limit exceeded: max {cfg.investigate_rate_limit} investigations "
+                        f"per {cfg.investigate_rate_window_seconds}s."
+                    )
+                },
+            )
+        if engine.get_case(case_id) is None:
+            raise HTTPException(status_code=404, detail=f"Case not found: {case_id}")
+        return StreamingResponse(
+            investigate_case_stream(engine, cfg, case_id, requested_mode=mode),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        )
 
     @app.post("/cases/{case_id}/decision", response_model=AuditEntry)
     def decide_case(case_id: str, payload: DecisionRequest) -> dict[str, Any]:

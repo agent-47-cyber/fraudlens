@@ -12,9 +12,11 @@ Rules enforced:
 
 from __future__ import annotations
 
+import asyncio
 import json
 import math
 import re
+from collections.abc import AsyncIterator
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -499,3 +501,25 @@ def investigate_case(
         "report": report,
         "simulated_data_notice": SIMULATED_DATA_NOTICE,
     }
+
+
+async def investigate_case_stream(
+    engine: ScoringEngine,
+    settings: Settings,
+    case_id: str,
+    requested_mode: str | None = None,
+) -> AsyncIterator[str]:
+    """Stream each grounded tool step live via SSE, followed by the final report."""
+    case = engine.get_case(case_id)
+    if case is None:
+        yield f"event: error\ndata: {json.dumps({'detail': f'Case not found: {case_id}'})}\n\n"
+        return
+
+    tool_results, steps = _execute_tools(engine, case)
+    for step in steps:
+        yield f"event: step\ndata: {json.dumps(step)}\n\n"
+        await asyncio.sleep(0.18)
+
+    # Run the final report step in a worker thread so live Ollama calls never block the event loop
+    result = await asyncio.to_thread(investigate_case, engine, settings, case_id, requested_mode)
+    yield f"event: report\ndata: {json.dumps(result)}\n\n"

@@ -282,3 +282,22 @@ def test_investigate_rate_limit_returns_429(client_ctx):
     ]
     assert statuses[: cfg.investigate_rate_limit] == [200] * cfg.investigate_rate_limit
     assert 429 in statuses[cfg.investigate_rate_limit :]
+
+
+def test_investigate_stream_emits_steps_then_report(client_ctx):
+    client, _, _ = client_ctx
+    cid = client.get("/cases?limit=5").json()["demo_ids"]["fraud_case_id"]
+    with client.stream("GET", f"/investigate/{cid}/stream?mode=template") as resp:
+        assert resp.status_code == 200
+        events = []
+        current_event = None
+        for line in resp.iter_lines():
+            if line.startswith("event: "):
+                current_event = line[7:].strip()
+            elif line.startswith("data: ") and current_event:
+                events.append((current_event, json.loads(line[6:])))
+                current_event = None
+    event_names = [e[0] for e in events]
+    assert event_names == ["step", "step", "step", "report"]
+    assert [e[1]["tool"] for e in events[:3]] == ["card_history", "shap_reasons", "similar_cases"]
+    assert events[3][1]["human_decision_required"] is True
