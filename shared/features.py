@@ -16,6 +16,7 @@ Leakage guarantees:
 
 from __future__ import annotations
 
+import re
 from collections import deque
 from datetime import datetime, timezone
 from typing import Any
@@ -91,6 +92,12 @@ def readable_category(category: Any) -> str:
     """Convert raw Sparkov category codes (e.g. shopping_net) to plain English."""
     raw = str(category or "").strip()
     return READABLE_CATEGORIES.get(raw, raw.replace("_", " "))
+
+
+def clean_merchant_name(merchant: Any) -> str:
+    """Strip Sparkov's synthetic leading `fraud_` prefix for display only."""
+    raw = str(merchant or "").strip()
+    return re.sub(r"^fraud_", "", raw, flags=re.IGNORECASE)
 
 
 def haversine_km(lat1: Any, lon1: Any, lat2: Any, lon2: Any) -> Any:

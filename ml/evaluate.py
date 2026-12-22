@@ -186,21 +186,31 @@ def select_threshold_by_cost(
 def compact_pr_curve(
     y_true: np.ndarray,
     y_prob: np.ndarray,
-    max_points: int = 80,
+    max_points: int = 200,
 ) -> list[dict[str, float]]:
-    """Downsample precision-recall curve for dashboard charting."""
+    """Sample precision-recall curve evenly by RECALL for accurate dashboard charting."""
     y_t = np.asarray(y_true, dtype=np.int64)
     y_p = np.asarray(y_prob, dtype=np.float64)
     if y_t.sum() == 0:
         return []
     prec, rec, _ = precision_recall_curve(y_t, y_p)
-    step = max(1, len(prec) // max_points)
-    pts = [
-        {"recall": round(float(rec[i]), 5), "precision": round(float(prec[i]), 5)}
-        for i in range(0, len(prec), step)
-    ]
-    if pts[-1]["recall"] != round(float(rec[-1]), 5):
-        pts.append({"recall": round(float(rec[-1]), 5), "precision": round(float(prec[-1]), 5)})
+    # Reverse from decreasing recall to strictly non-decreasing recall (0.0 -> 1.0)
+    rec_inc = rec[::-1]
+    prec_inc = prec[::-1]
+    target_recalls = np.linspace(0.0, 1.0, max(2, int(max_points)))
+    indices = np.clip(np.searchsorted(rec_inc, target_recalls, side="left"), 0, len(rec_inc) - 1)
+    pts: list[dict[str, float]] = []
+    for idx in indices:
+        r_val = round(float(rec_inc[idx]), 5)
+        p_val = round(float(prec_inc[idx]), 5)
+        if not pts or (pts[-1]["recall"] != r_val or pts[-1]["precision"] != p_val):
+            pts.append({"recall": r_val, "precision": p_val})
+    if pts[0]["recall"] > 0.0:
+        pts.insert(0, {"recall": 0.0, "precision": 1.0})
+    last_r = round(float(rec_inc[-1]), 5)
+    last_p = round(float(prec_inc[-1]), 5)
+    if pts[-1]["recall"] != last_r or pts[-1]["precision"] != last_p:
+        pts.append({"recall": last_r, "precision": last_p})
     return pts
 
 

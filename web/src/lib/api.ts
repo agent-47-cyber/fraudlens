@@ -44,6 +44,10 @@ export function readableCategory(cat: string | null | undefined): string {
   return READABLE_CATEGORIES[key] || key.replace(/_/g, " ");
 }
 
+export function cleanMerchantName(merchant: string | null | undefined): string {
+  return String(merchant || "").trim().replace(/^fraud_/i, "");
+}
+
 export interface ShapReason {
   feature: string;
   value: string | number | null;

@@ -11,8 +11,8 @@ import {
 
 const MODEL_ORDER = ["logistic_regression", "xgboost", "xgboost_smotenc"];
 const MODEL_COLORS: Record<string, string> = {
-  logistic_regression: "#64748B",
-  xgboost: "#60A5FA",
+  logistic_regression: "#94A3B8",
+  xgboost: "#F59E0B",
   xgboost_smotenc: "#3B82F6",
 };
 
@@ -217,14 +217,14 @@ export default function ModelPage() {
             <h2 className="text-base font-semibold text-ink">
               Precision-Recall Curves (Test)
             </h2>
-            <div className="flex gap-3 text-xs text-muted">
+            <div className="flex flex-wrap gap-3 text-xs text-muted">
               {MODEL_ORDER.map((m) => (
                 <span key={m} className="flex items-center gap-1.5">
                   <span
-                    className="inline-block h-2 w-3"
+                    className="inline-block h-2 w-3 rounded-[1px]"
                     style={{ background: MODEL_COLORS[m] }}
                   />
-                  {formatModelName(m).split(" ")[0]}
+                  {formatModelName(m)}
                 </span>
               ))}
             </div>
@@ -269,9 +269,9 @@ export default function ModelPage() {
                   d={pathD}
                   fill="none"
                   stroke={MODEL_COLORS[m]}
-                  strokeWidth={m === selectedModel ? 2.5 : 1.5}
+                  strokeWidth={m === selectedModel ? 2.8 : 2.0}
                   strokeDasharray={m === "xgboost" ? "5 3" : undefined}
-                  opacity={m === selectedModel ? 1 : 0.6}
+                  opacity={m === selectedModel ? 1 : 0.85}
                 />
               );
             })}

@@ -2,7 +2,7 @@
 
 **Explainable credit card fraud detection with a grounded self-hosted open model (Qwen3 8B) investigator.**
 
-> **Simulated Data Disclosure:** FraudLens is trained and evaluated on the **Sparkov simulated credit card transaction dataset** (Kaggle: `kartik2112/fraud-detection`). All transactions, merchants, cardholders, and fraud labels are **synthetic**. This project is built for portfolio, educational, and interview purposes only — never for real financial decisions.
+> **Simulated Data Disclosure:** FraudLens is trained and evaluated on the **Sparkov simulated credit card transaction dataset** (Kaggle: `kartik2112/fraud-detection`). All transactions, merchants, cardholders, and fraud labels are **synthetic**. This project is built for portfolio, educational, and interview purposes only — never for real financial decisions. The Sparkov dataset adds a literal `fraud_` prefix to every merchant name (both legitimate and fraudulent rows); FraudLens strips this prefix for display only, and `merchant` is in `FORBIDDEN_COLUMNS` and is never a model input.
 
 ---
 

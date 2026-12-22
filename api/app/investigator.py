@@ -87,6 +87,8 @@ INVESTIGATOR_SYSTEM_PROMPT = (
     "- Weigh all evidence honestly: risk score vs threshold, amount vs card average, SHAP drivers for and against, and the similar_cases fraud count.\n"
     "- Recommend Block when fraud signals outweigh benign signals; recommend Approve when benign signals clearly outweigh fraud signals.\n"
     "- Never hide contrary evidence on either side.\n"
+    "- Never write 'no mitigating factors' (or claim no factors lowered risk) when evidence_against is non-empty.\n"
+    "- List SHAP items in evidence_against strongest first by |shap_value|.\n"
     "- Match every raised/lowered claim strictly to its SHAP direction in shap_reasons.top_reasons.\n"
     "- Always use the exact plain-English category from shap_reasons.category_readable. Never emit raw snake_case category codes.\n"
     "- Every single number MUST be copied verbatim from tool outputs. Never calculate math yourself."
@@ -105,6 +107,11 @@ _RAISED_RE = re.compile(
 _LOWERED_RE = re.compile(
     r"\b(?:lowered|decreased|reduced|lessened|mitigated|lowers|decreases)\b(?:\s+\w+){0,3}\s+\brisk\b"
     r"|\blower\s+fraud\s+risk\b",
+    re.IGNORECASE,
+)
+_NO_MITIGATING_RE = re.compile(
+    r"\bno\s+(?:mitigating|offsetting|benign|exculpatory|countervailing|risk[- ]lowering)\s+(?:factors?|evidence|signals?)\b"
+    r"|\bno\s+factors?\s+(?:lowered|reduced|decreased)\s+(?:fraud\s+)?risk\b",
     re.IGNORECASE,
 )
 _CLAUSE_SPLIT_RE = re.compile(r"[;.]|\b(?:but|although|while|despite|whereas|however)\b", re.IGNORECASE)
@@ -322,7 +329,49 @@ def verify_report_words(
                             f"{section_name} claims '{feat}' lowered risk, but SHAP direction is increases_risk"
                         )
 
-    # 3. Mandatory similar-cases count ("X of 5 ... fraud") on the side it supports.
+    # 3. Contradiction check: never claim "no mitigating factors" when evidence_against is non-empty.
+    if evidence_against:
+        for sec_name, text in (("summary", str(report.get("summary", ""))), ("recommendation", recommendation)):
+            m_no_mit = _NO_MITIGATING_RE.search(text)
+            if m_no_mit:
+                issues.append(
+                    f"{sec_name} contradicts non-empty evidence_against by saying '{m_no_mit.group(0)}'"
+                )
+
+    # 4. evidence_against SHAP items must be ordered strongest first by |shap_value|.
+    neg_shap = {
+        r["feature"]: abs(float(r["shap_value"]))
+        for r in shap_info.get("top_reasons", [])
+        if r["direction"] == "decreases_risk"
+    }
+    if neg_shap:
+        listed_feats: list[str] = []
+        listed_mags: list[float] = []
+        for item in evidence_against:
+            if _SIMILAR_COUNT_RE.search(item):
+                continue
+            item_feats = [f for f in _clause_features(item, expected_cat) if f in neg_shap]
+            if item_feats:
+                best_f = max(item_feats, key=lambda f: neg_shap[f])
+                listed_feats.append(best_f)
+                listed_mags.append(neg_shap[best_f])
+        for i in range(len(listed_mags) - 1):
+            if listed_mags[i] + 1e-6 < listed_mags[i + 1]:
+                issues.append(
+                    f"evidence_against must be ordered strongest first by |shap_value|: "
+                    f"'{listed_feats[i]}' ({listed_mags[i]:.3f}) appeared before "
+                    f"'{listed_feats[i+1]}' ({listed_mags[i+1]:.3f})"
+                )
+        if listed_feats:
+            strongest_neg_feat = max(neg_shap, key=lambda f: neg_shap[f])
+            if listed_mags[0] + 1e-6 < neg_shap[strongest_neg_feat]:
+                issues.append(
+                    f"evidence_against skipped strongest risk-lowering SHAP feature "
+                    f"'{strongest_neg_feat}' ({neg_shap[strongest_neg_feat]:.3f}) "
+                    f"in favor of weaker '{listed_feats[0]}' ({listed_mags[0]:.3f})"
+                )
+
+    # 5. Mandatory similar-cases count ("X of 5 ... fraud") on the side it supports.
     fraud_n = int(sim["fraud_count_in_similar"])
     k = int(sim["k"])
     for_text = " ".join(evidence_for)

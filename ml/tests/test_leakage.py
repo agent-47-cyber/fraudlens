@@ -303,3 +303,24 @@ def test_audit_for_leakage_flags_near_perfect_and_rejects_bad_columns():
             np.array([4]),
             val_pr_auc=0.70,
         )
+
+
+def test_metrics_pr_curves_area_matches_reported_pr_auc():
+    import json
+    from pathlib import Path
+
+    metrics_path = Path("artifacts/metrics.json")
+    assert metrics_path.exists()
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    for model_name in ("logistic_regression", "xgboost", "xgboost_smotenc"):
+        curve = metrics["test_pr_curves"][model_name]
+        assert len(curve) >= 100, f"{model_name} has too few PR points: {len(curve)}"
+        rec = np.array([p["recall"] for p in curve], dtype=np.float64)
+        prec = np.array([p["precision"] for p in curve], dtype=np.float64)
+        assert rec.min() <= 0.01, f"{model_name} curve missing low recall: {rec.min()}"
+        assert rec.max() >= 0.90, f"{model_name} curve missing high recall: {rec.max()}"
+        area = float(np.trapezoid(prec, rec))
+        reported = float(metrics["test"][model_name]["pr_auc"])
+        assert abs(area - reported) <= 0.02, (
+            f"{model_name} PR curve area {area:.5f} differs from reported PR-AUC {reported:.5f}"
+        )

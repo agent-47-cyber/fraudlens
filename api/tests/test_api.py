@@ -412,7 +412,7 @@ def test_verify_report_words_tx_0000276_category_shap_and_similar_cases(client_c
         "summary": f"This ${case_276['amt']:,.2f} entertainment purchase is {tool_results['card_history']['amount_vs_avg_ratio']:.2f}x the card's ${tool_results['card_history']['past_avg_amt']:,.2f} past average.",
         "evidence_for_fraud": [],
         "evidence_against": [
-            "Merchant category 'entertainment' lowered fraud risk",
+            f"Transaction amount of ${case_276['amt']:,.2f} lowered fraud risk",
             "0 of 5 similar training cases were fraud.",
         ],
         "recommendation": "Approve. Low fraud risk and offsetting signals outweigh concerns. Final decision: human analyst.",
@@ -491,3 +491,80 @@ def test_live_stream_emits_only_model_called_tools_and_labels_system_additions(c
     assert report_ev["fallback"] is False
     assert report_ev["tools_called_by_model"] == ["card_history", "shap_reasons"]
     assert report_ev["tools_added_by_system"] == ["similar_cases"]
+
+
+def test_merchant_names_strip_fraud_prefix_in_api(client_ctx):
+    client, _, _ = client_ctx
+    cases = client.get("/cases?limit=40").json()["cases"]
+    assert len(cases) > 0
+    for c in cases:
+        assert not str(c["merchant"]).lower().startswith("fraud_"), f"Prefix leaked: {c['merchant']}"
+
+    detail = client.get(f"/cases/{cases[0]['case_id']}").json()
+    assert not str(detail["merchant"]).lower().startswith("fraud_")
+    for tx in detail["card_history"]["recent_transactions"]:
+        assert not str(tx["merchant"]).lower().startswith("fraud_"), f"History prefix leaked: {tx['merchant']}"
+
+
+def test_verify_report_words_rejects_no_mitigating_contradiction_and_bad_shap_order(client_ctx):
+    _, app, _ = client_ctx
+    engine = app.state.engine
+    case_1956 = engine.get_case("TX-0001956")
+    cache: dict = {}
+    tools = {
+        name: _run_single_tool(engine, case_1956, name, source="system", note=None, cache=cache)[0]
+        for name in ALL_TOOLS
+    }
+
+    # 1. Exact contradiction from previous live run
+    contradictory = {
+        "summary": "This $931.82 online shopping purchase is 16.37x the card's $56.91 past average.",
+        "evidence_for_fraud": [
+            "Transaction amount of $931.82 raised fraud risk",
+            "Transaction hour (23:00) raised fraud risk",
+            "5 of 5 similar training cases were fraud.",
+        ],
+        "evidence_against": ["Merchant category 'online shopping' lowered fraud risk"],
+        "recommendation": (
+            "Block. This transaction has a high risk score (96.37%) due to a large amount, late hour, "
+            "and no mitigating factors, despite the category lowering risk. Final decision: human analyst."
+        ),
+    }
+    ok_c, issues_c = verify_report_words(contradictory, tools)
+    assert not ok_c
+    assert any("no mitigating factors" in s.lower() for s in issues_c)
+    assert any("strongest risk-lowering SHAP feature" in s for s in issues_c)
+
+    # 2. Out-of-order evidence_against (age -0.970 before day_of_week -0.991)
+    bad_order = {
+        "summary": "This $931.82 online shopping purchase is 16.37x the card's $56.91 past average.",
+        "evidence_for_fraud": [
+            "Transaction amount of $931.82 raised fraud risk",
+            "Transaction hour (23:00) raised fraud risk",
+            "5 of 5 similar training cases were fraud.",
+        ],
+        "evidence_against": [
+            "Cardholder age (26 yrs) lowered fraud risk",
+            "Day of week (Sunday) lowered fraud risk",
+        ],
+        "recommendation": "Block. High risk score (96.37%) and 5 of 5 similar training cases were fraud. Final decision: human analyst.",
+    }
+    ok_o, issues_o = verify_report_words(bad_order, tools)
+    assert not ok_o
+    assert any("ordered strongest first" in s for s in issues_o)
+
+    # 3. Clean properly ordered TX-0001956 report passes
+    good = {
+        "summary": "This $931.82 online shopping purchase is 16.37x the card's $56.91 past average.",
+        "evidence_for_fraud": [
+            "Transaction amount of $931.82 raised fraud risk",
+            "Transaction hour (23:00) raised fraud risk",
+            "5 of 5 similar training cases were fraud.",
+        ],
+        "evidence_against": [
+            "Day of week (Sunday) lowered fraud risk",
+            "Cardholder age (26 yrs) lowered fraud risk",
+        ],
+        "recommendation": "Block. High risk score (96.37%) and 5 of 5 similar training cases were fraud. Final decision: human analyst.",
+    }
+    assert verify_report_words(good, tools) == (True, [])
