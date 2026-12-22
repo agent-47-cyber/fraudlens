@@ -137,3 +137,90 @@ def test_xgboost_native_json_and_pred_contribs_roundtrip(tmp_path: Path):
         assert r["feature"] in MODEL_FEATURE_NAMES
         assert r["direction"] in {"increases_risk", "decreases_risk"}
         assert isinstance(r["description"], str) and len(r["description"]) > 10
+
+
+def test_end_to_end_training_pipeline_on_synthetic_sample(tmp_path: Path):
+    import json
+    from ml.train_pipeline import locate_dataset_csvs, run_training_pipeline
+
+    rng = np.random.default_rng(7)
+    cats = ["grocery_pos", "shopping_net", "gas_transport", "travel"]
+
+    def make_split(n: int, start_ts: int, prefix: str) -> pd.DataFrame:
+        rows = []
+        for i in range(n):
+            ts = start_ts + (i // 2) * 300  # includes same-second collisions
+            cat = cats[int(rng.integers(0, len(cats)))]
+            amt = float(rng.exponential(80.0) + 5.0)
+            is_fraud = int((amt > 180.0 and cat == "shopping_net") or (i % 29 == 0))
+            rows.append(
+                {
+                    "cc_num": f"card_{i % 8}",
+                    "trans_num": f"{prefix}_{i}",
+                    "merchant": f"fraud_Merch_{i % 10}",
+                    "unix_time": ts,
+                    "trans_date_trans_time": pd.Timestamp(ts, unit="s", tz="UTC").strftime("%Y-%m-%d %H:%M:%S"),
+                    "dob": "1989-04-12",
+                    "amt": amt,
+                    "category": cat,
+                    "lat": 37.77,
+                    "long": -122.42,
+                    "merch_lat": 37.77 + float(rng.normal(0, 0.4)),
+                    "merch_long": -122.42 + float(rng.normal(0, 0.4)),
+                    "is_fraud": is_fraud,
+                }
+            )
+        return pd.DataFrame(rows)
+
+    raw_train = make_split(300, 1600000000, "tr")
+    raw_test = make_split(100, 1600200000, "te")
+
+    # Also verify dynamic kagglehub CSV locator (never hardcoded paths)
+    ds_dir = tmp_path / "kaggle_cache" / "nested"
+    ds_dir.mkdir(parents=True)
+    raw_train.to_csv(ds_dir / "fraudTrain.csv", index=False)
+    raw_test.to_csv(ds_dir / "fraudTest.csv", index=False)
+    found_train, found_test = locate_dataset_csvs(tmp_path / "kaggle_cache")
+    assert Path(found_train).name == "fraudTrain.csv"
+    assert Path(found_test).name == "fraudTest.csv"
+
+    fdir = tmp_path / "features"
+    adir = tmp_path / "artifacts"
+    summary = run_training_pipeline(
+        raw_train,
+        raw_test,
+        device="cpu",
+        review_fee=15.0,
+        features_dir=fdir,
+        artifacts_dir=adir,
+        pinned_versions={"xgboost": xgb.__version__},
+        num_boost_round=15,
+        early_stopping_rounds=5,
+        verbose_eval=False,
+    )
+
+    for fname in [
+        "model.json",
+        "xgboost.json",
+        "xgboost_smotenc.json",
+        "logreg.joblib",
+        "features.json",
+        "threshold.json",
+        "metrics.json",
+        "card_history.parquet",
+        "similar_cases.parquet",
+        "test_replay.parquet",
+    ]:
+        assert (adir / fname).exists(), f"Missing artifact: {fname}"
+
+    metrics = json.loads((adir / "metrics.json").read_text(encoding="utf-8"))
+    assert set(metrics["test"].keys()) == {"logistic_regression", "xgboost", "xgboost_smotenc"}
+    assert "pr_auc" in metrics["test"][summary["champion_model"]]
+    assert "recall_at_90_precision" in metrics["test"][summary["champion_model"]]
+    assert "confusion_matrix" in metrics["test"][summary["champion_model"]]
+
+    # Verify similar_cases.parquet strictly contains training-period timestamps only
+    sim_df = pd.read_parquet(adir / "similar_cases.parquet")
+    max_train_ts = int(raw_train.sort_values("unix_time").iloc[:240]["unix_time"].max())
+    assert int(sim_df["unix_time"].max()) <= max_train_ts
+
