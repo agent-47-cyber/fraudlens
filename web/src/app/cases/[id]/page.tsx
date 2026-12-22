@@ -27,6 +27,8 @@ export default function CaseDetailPage() {
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [demoInvestigated, setDemoInvestigated] = useState(false);
+  const [demoBlocked, setDemoBlocked] = useState(false);
 
   const loadCase = useCallback(async () => {
     if (!caseId) return;
@@ -67,6 +69,7 @@ export default function CaseDetailPage() {
           : prev
       );
       setNote("");
+      if (action === "block") setDemoBlocked(true);
       setFeedback(`Recorded human decision: ${action.toUpperCase()} (#${entry.id})`);
     } catch (err) {
       setFeedback(
@@ -150,6 +153,25 @@ export default function CaseDetailPage() {
         </div>
       </div>
 
+      {/* Scripted Demo progress checklist */}
+      {isDemo && (
+        <section className="rounded-lg border border-accent/50 bg-elev px-4 py-3 text-sm">
+          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-accent">
+            Scripted 45s Demo Progress (Real Held-Out Test Rows)
+          </div>
+          <div className="flex flex-wrap gap-4 text-xs sm:text-sm">
+            <span className="text-ink">1. Normal payment [done]</span>
+            <span className="text-ink">2. Flagged fraud [done]</span>
+            <span className={demoInvestigated ? "text-ink" : "text-accent"}>
+              3. AI Investigation {demoInvestigated ? "[done]" : "[running...]"}
+            </span>
+            <span className={demoBlocked ? "text-ink" : "text-fraud"}>
+              4. Click Block below {demoBlocked ? "[done]" : "[pending]"}
+            </span>
+          </div>
+        </section>
+      )}
+
       {/* Analyst decision controls */}
       <section className="rounded-lg border border-line bg-panel p-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -213,7 +235,11 @@ export default function CaseDetailPage() {
       </div>
 
       {/* Live AI Investigator */}
-      <InvestigatorPanel caseId={detail.case_id} autoRun={isDemo} />
+      <InvestigatorPanel
+        caseId={detail.case_id}
+        autoRun={isDemo}
+        onComplete={() => setDemoInvestigated(true)}
+      />
 
       {/* What-If Simulator */}
       <WhatIfPanel detail={detail} />
