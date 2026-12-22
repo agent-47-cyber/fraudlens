@@ -1,0 +1,35 @@
+# Secrets and local environment (never commit)
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+kaggle.json
+tunnel_url*
+
+# Python / virtualenv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Datasets and large local databases (never commit raw Kaggle data)
+data/
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Next.js
+node_modules/
+web/.next/
+web/out/
+web/dist/
+
+# Logs / OS
+*.log
+.DS_Store
+Thumbs.db
