@@ -1,0 +1,6 @@
+{
+  "generated_at": null,
+  "model_name": null,
+  "note": "No live Qwen reports saved yet. Run ml/generate_saved_reports.py against a running Ollama endpoint (qwen3:14b or qwen3:8b) to populate.",
+  "cases": {}
+}

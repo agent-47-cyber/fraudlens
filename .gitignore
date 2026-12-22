@@ -6,6 +6,7 @@
 *.pem
 kaggle.json
 tunnel_url*
+*.zip
 
 # Python / virtualenv
 .venv/
@@ -22,6 +23,12 @@ data/
 *.db
 *.sqlite
 *.sqlite3
+
+# Heavy/secondary local-only artifacts (keep compact deployable artifacts in git)
+artifacts/card_history.parquet
+artifacts/xgboost.json
+artifacts/xgboost_smotenc.json
+artifacts/logreg.joblib
 
 # Node / Next.js
 node_modules/

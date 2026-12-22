@@ -1,0 +1,61 @@
+{
+  "simulated_data_notice": "Simulated data: Sparkov synthetic credit card transactions (Kaggle kartik2112/fraud-detection). For portfolio and educational use only.",
+  "champion_model": "xgboost_smotenc",
+  "feature_names": [
+    "amt",
+    "hour",
+    "day_of_week",
+    "age",
+    "distance_km",
+    "amt_vs_past_avg",
+    "tx_count_1h",
+    "tx_count_24h",
+    "secs_since_last_tx",
+    "category"
+  ],
+  "numeric_features": [
+    "amt",
+    "hour",
+    "day_of_week",
+    "age",
+    "distance_km",
+    "amt_vs_past_avg",
+    "tx_count_1h",
+    "tx_count_24h",
+    "secs_since_last_tx"
+  ],
+  "categorical_features": [
+    "category"
+  ],
+  "categories": [
+    "entertainment",
+    "food_dining",
+    "gas_transport",
+    "grocery_net",
+    "grocery_pos",
+    "health_fitness",
+    "home",
+    "kids_pets",
+    "misc_net",
+    "misc_pos",
+    "personal_care",
+    "shopping_net",
+    "shopping_pos",
+    "travel"
+  ],
+  "defaults": {
+    "secs_since_last_tx": 2592000.0,
+    "amt_vs_past_avg": 1.0
+  },
+  "pinned_versions": {
+    "python": "3.13.18",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scipy": "1.15.2",
+    "scikit-learn": "1.6.1",
+    "xgboost": "2.1.4",
+    "imbalanced-learn": "0.13.0",
+    "pyarrow": "19.0.1",
+    "kagglehub": "0.3.10"
+  }
+}

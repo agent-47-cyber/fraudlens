@@ -1,0 +1,1 @@
+"""FraudLens FastAPI service package."""

@@ -1,0 +1,14 @@
+# Pinned ML versions — MUST match requirements-ml.txt & Colab exactly
+numpy==2.1.3
+pandas==2.2.3
+scipy==1.15.2
+scikit-learn==1.6.1
+xgboost==2.1.4
+pyarrow==19.0.1
+
+# FastAPI serving & HTTP client for local Ollama native /api/chat
+fastapi==0.115.8
+uvicorn[standard]==0.34.0
+httpx==0.28.1
+pydantic==2.10.6
+python-dotenv==1.0.1

@@ -1,0 +1,1495 @@
+{
+  "champion_model": "xgboost_smotenc",
+  "default_review_fee": 15.0,
+  "champion_threshold": 0.069095,
+  "models": {
+    "logistic_regression": {
+      "best_threshold": 0.745576,
+      "review_fee": 15.0,
+      "best_total_cost": 54020.29,
+      "cost_curve": [
+        {
+          "threshold": 0.01,
+          "missed_fraud_cost": 0.0,
+          "false_alarm_cost": 1648980.0,
+          "total_cost": 1648980.0,
+          "fp": 109932,
+          "fn": 0,
+          "tp": 832
+        },
+        {
+          "threshold": 0.03955,
+          "missed_fraud_cost": 0.0,
+          "false_alarm_cost": 1487460.0,
+          "total_cost": 1487460.0,
+          "fp": 99164,
+          "fn": 0,
+          "tp": 832
+        },
+        {
+          "threshold": 0.0691,
+          "missed_fraud_cost": 0.0,
+          "false_alarm_cost": 1370715.0,
+          "total_cost": 1370715.0,
+          "fp": 91381,
+          "fn": 0,
+          "tp": 832
+        },
+        {
+          "threshold": 0.09864,
+          "missed_fraud_cost": 17.81,
+          "false_alarm_cost": 1256370.0,
+          "total_cost": 1256387.81,
+          "fp": 83758,
+          "fn": 1,
+          "tp": 831
+        },
+        {
+          "threshold": 0.12819,
+          "missed_fraud_cost": 139.72,
+          "false_alarm_cost": 1128255.0,
+          "total_cost": 1128394.72,
+          "fp": 75217,
+          "fn": 8,
+          "tp": 824
+        },
+        {
+          "threshold": 0.15774,
+          "missed_fraud_cost": 407.31,
+          "false_alarm_cost": 987045.0,
+          "total_cost": 987452.31,
+          "fp": 65803,
+          "fn": 17,
+          "tp": 815
+        },
+        {
+          "threshold": 0.18729,
+          "missed_fraud_cost": 929.25,
+          "false_alarm_cost": 847140.0,
+          "total_cost": 848069.25,
+          "fp": 56476,
+          "fn": 35,
+          "tp": 797
+        },
+        {
+          "threshold": 0.21683,
+          "missed_fraud_cost": 1269.31,
+          "false_alarm_cost": 744585.0,
+          "total_cost": 745854.31,
+          "fp": 49639,
+          "fn": 54,
+          "tp": 778
+        },
+        {
+          "threshold": 0.24638,
+          "missed_fraud_cost": 1669.2,
+          "false_alarm_cost": 675885.0,
+          "total_cost": 677554.2,
+          "fp": 45059,
+          "fn": 65,
+          "tp": 767
+        },
+        {
+          "threshold": 0.27593,
+          "missed_fraud_cost": 1847.82,
+          "false_alarm_cost": 611715.0,
+          "total_cost": 613562.82,
+          "fp": 40781,
+          "fn": 72,
+          "tp": 760
+        },
+        {
+          "threshold": 0.30548,
+          "missed_fraud_cost": 2308.04,
+          "false_alarm_cost": 544515.0,
+          "total_cost": 546823.04,
+          "fp": 36301,
+          "fn": 100,
+          "tp": 732
+        },
+        {
+          "threshold": 0.33503,
+          "missed_fraud_cost": 2545.92,
+          "false_alarm_cost": 480870.0,
+          "total_cost": 483415.92,
+          "fp": 32058,
+          "fn": 117,
+          "tp": 715
+        },
+        {
+          "threshold": 0.36457,
+          "missed_fraud_cost": 3142.03,
+          "false_alarm_cost": 422790.0,
+          "total_cost": 425932.03,
+          "fp": 28186,
+          "fn": 124,
+          "tp": 708
+        },
+        {
+          "threshold": 0.39412,
+          "missed_fraud_cost": 3467.06,
+          "false_alarm_cost": 367560.0,
+          "total_cost": 371027.06,
+          "fp": 24504,
+          "fn": 130,
+          "tp": 702
+        },
+        {
+          "threshold": 0.42367,
+          "missed_fraud_cost": 3778.48,
+          "false_alarm_cost": 309735.0,
+          "total_cost": 313513.48,
+          "fp": 20649,
+          "fn": 137,
+          "tp": 695
+        },
+        {
+          "threshold": 0.45322,
+          "missed_fraud_cost": 4079.23,
+          "false_alarm_cost": 251055.0,
+          "total_cost": 255134.23,
+          "fp": 16737,
+          "fn": 141,
+          "tp": 691
+        },
+        {
+          "threshold": 0.48276,
+          "missed_fraud_cost": 4397.47,
+          "false_alarm_cost": 198375.0,
+          "total_cost": 202772.47,
+          "fp": 13225,
+          "fn": 144,
+          "tp": 688
+        },
+        {
+          "threshold": 0.49529,
+          "missed_fraud_cost": 4530.14,
+          "false_alarm_cost": 178335.0,
+          "total_cost": 182865.14,
+          "fp": 11889,
+          "fn": 146,
+          "tp": 686
+        },
+        {
+          "threshold": 0.50176,
+          "missed_fraud_cost": 4800.88,
+          "false_alarm_cost": 168525.0,
+          "total_cost": 173325.88,
+          "fp": 11235,
+          "fn": 147,
+          "tp": 685
+        },
+        {
+          "threshold": 0.50739,
+          "missed_fraud_cost": 4810.37,
+          "false_alarm_cost": 160665.0,
+          "total_cost": 165475.37,
+          "fp": 10711,
+          "fn": 148,
+          "tp": 684
+        },
+        {
+          "threshold": 0.51549,
+          "missed_fraud_cost": 4819.15,
+          "false_alarm_cost": 150900.0,
+          "total_cost": 155719.15,
+          "fp": 10060,
+          "fn": 149,
+          "tp": 683
+        },
+        {
+          "threshold": 0.52234,
+          "missed_fraud_cost": 5020.99,
+          "false_alarm_cost": 143130.0,
+          "total_cost": 148150.99,
+          "fp": 9542,
+          "fn": 155,
+          "tp": 677
+        },
+        {
+          "threshold": 0.53151,
+          "missed_fraud_cost": 5187.67,
+          "false_alarm_cost": 133365.0,
+          "total_cost": 138552.67,
+          "fp": 8891,
+          "fn": 158,
+          "tp": 674
+        },
+        {
+          "threshold": 0.53912,
+          "missed_fraud_cost": 5267.87,
+          "false_alarm_cost": 125610.0,
+          "total_cost": 130877.87,
+          "fp": 8374,
+          "fn": 164,
+          "tp": 668
+        },
+        {
+          "threshold": 0.5487,
+          "missed_fraud_cost": 5332.71,
+          "false_alarm_cost": 117825.0,
+          "total_cost": 123157.71,
+          "fp": 7855,
+          "fn": 169,
+          "tp": 663
+        },
+        {
+          "threshold": 0.55985,
+          "missed_fraud_cost": 5382.72,
+          "false_alarm_cost": 110040.0,
+          "total_cost": 115422.72,
+          "fp": 7336,
+          "fn": 173,
+          "tp": 659
+        },
+        {
+          "threshold": 0.57141,
+          "missed_fraud_cost": 5409.24,
+          "false_alarm_cost": 102615.0,
+          "total_cost": 108024.24,
+          "fp": 6841,
+          "fn": 175,
+          "tp": 657
+        },
+        {
+          "threshold": 0.58215,
+          "missed_fraud_cost": 5554.45,
+          "false_alarm_cost": 96345.0,
+          "total_cost": 101899.45,
+          "fp": 6423,
+          "fn": 176,
+          "tp": 656
+        },
+        {
+          "threshold": 0.59603,
+          "missed_fraud_cost": 5572.98,
+          "false_alarm_cost": 88815.0,
+          "total_cost": 94387.98,
+          "fp": 5921,
+          "fn": 177,
+          "tp": 655
+        },
+        {
+          "threshold": 0.60896,
+          "missed_fraud_cost": 6143.84,
+          "false_alarm_cost": 82665.0,
+          "total_cost": 88808.84,
+          "fp": 5511,
+          "fn": 180,
+          "tp": 652
+        },
+        {
+          "threshold": 0.62304,
+          "missed_fraud_cost": 6861.77,
+          "false_alarm_cost": 76815.0,
+          "total_cost": 83676.77,
+          "fp": 5121,
+          "fn": 182,
+          "tp": 650
+        },
+        {
+          "threshold": 0.63775,
+          "missed_fraud_cost": 6869.02,
+          "false_alarm_cost": 70935.0,
+          "total_cost": 77804.02,
+          "fp": 4729,
+          "fn": 183,
+          "tp": 649
+        },
+        {
+          "threshold": 0.65402,
+          "missed_fraud_cost": 7107.66,
+          "false_alarm_cost": 65070.0,
+          "total_cost": 72177.66,
+          "fp": 4338,
+          "fn": 184,
+          "tp": 648
+        },
+        {
+          "threshold": 0.6698,
+          "missed_fraud_cost": 8321.88,
+          "false_alarm_cost": 59280.0,
+          "total_cost": 67601.88,
+          "fp": 3952,
+          "fn": 191,
+          "tp": 641
+        },
+        {
+          "threshold": 0.68467,
+          "missed_fraud_cost": 10003.34,
+          "false_alarm_cost": 53895.0,
+          "total_cost": 63898.34,
+          "fp": 3593,
+          "fn": 199,
+          "tp": 633
+        },
+        {
+          "threshold": 0.69945,
+          "missed_fraud_cost": 12142.46,
+          "false_alarm_cost": 48780.0,
+          "total_cost": 60922.46,
+          "fp": 3252,
+          "fn": 206,
+          "tp": 626
+        },
+        {
+          "threshold": 0.71456,
+          "missed_fraud_cost": 13394.23,
+          "false_alarm_cost": 43860.0,
+          "total_cost": 57254.23,
+          "fp": 2924,
+          "fn": 210,
+          "tp": 622
+        },
+        {
+          "threshold": 0.73392,
+          "missed_fraud_cost": 15918.33,
+          "false_alarm_cost": 38760.0,
+          "total_cost": 54678.33,
+          "fp": 2584,
+          "fn": 219,
+          "tp": 613
+        },
+        {
+          "threshold": 0.75362,
+          "missed_fraud_cost": 20287.34,
+          "false_alarm_cost": 34620.0,
+          "total_cost": 54907.34,
+          "fp": 2308,
+          "fn": 233,
+          "tp": 599
+        },
+        {
+          "threshold": 0.77332,
+          "missed_fraud_cost": 26040.76,
+          "false_alarm_cost": 31335.0,
+          "total_cost": 57375.76,
+          "fp": 2089,
+          "fn": 253,
+          "tp": 579
+        },
+        {
+          "threshold": 0.79302,
+          "missed_fraud_cost": 30260.78,
+          "false_alarm_cost": 28500.0,
+          "total_cost": 58760.78,
+          "fp": 1900,
+          "fn": 268,
+          "tp": 564
+        },
+        {
+          "threshold": 0.81764,
+          "missed_fraud_cost": 39639.92,
+          "false_alarm_cost": 25770.0,
+          "total_cost": 65409.92,
+          "fp": 1718,
+          "fn": 300,
+          "tp": 532
+        },
+        {
+          "threshold": 0.83792,
+          "missed_fraud_cost": 44175.24,
+          "false_alarm_cost": 23835.0,
+          "total_cost": 68010.24,
+          "fp": 1589,
+          "fn": 314,
+          "tp": 518
+        },
+        {
+          "threshold": 0.86196,
+          "missed_fraud_cost": 53444.37,
+          "false_alarm_cost": 21735.0,
+          "total_cost": 75179.37,
+          "fp": 1449,
+          "fn": 338,
+          "tp": 494
+        },
+        {
+          "threshold": 0.88658,
+          "missed_fraud_cost": 59983.78,
+          "false_alarm_cost": 19830.0,
+          "total_cost": 79813.78,
+          "fp": 1322,
+          "fn": 356,
+          "tp": 476
+        },
+        {
+          "threshold": 0.91121,
+          "missed_fraud_cost": 69010.44,
+          "false_alarm_cost": 18150.0,
+          "total_cost": 87160.44,
+          "fp": 1210,
+          "fn": 379,
+          "tp": 453
+        },
+        {
+          "threshold": 0.93583,
+          "missed_fraud_cost": 79497.23,
+          "false_alarm_cost": 16500.0,
+          "total_cost": 95997.23,
+          "fp": 1100,
+          "fn": 400,
+          "tp": 432
+        },
+        {
+          "threshold": 0.96045,
+          "missed_fraud_cost": 103607.77,
+          "false_alarm_cost": 13965.0,
+          "total_cost": 117572.77,
+          "fp": 931,
+          "fn": 440,
+          "tp": 392
+        },
+        {
+          "threshold": 0.97592,
+          "missed_fraud_cost": 151373.3,
+          "false_alarm_cost": 10965.0,
+          "total_cost": 162338.3,
+          "fp": 731,
+          "fn": 503,
+          "tp": 329
+        },
+        {
+          "threshold": 0.99097,
+          "missed_fraud_cost": 236956.29,
+          "false_alarm_cost": 6615.0,
+          "total_cost": 243571.29,
+          "fp": 441,
+          "fn": 605,
+          "tp": 227
+        },
+        {
+          "threshold": 1.0,
+          "missed_fraud_cost": 453321.66,
+          "false_alarm_cost": 345.0,
+          "total_cost": 453666.66,
+          "fp": 23,
+          "fn": 832,
+          "tp": 0
+        }
+      ],
+      "optimal_by_review_fee": {
+        "5.0": {
+          "threshold": 0.680183,
+          "total_cost": 27332.45
+        },
+        "10.0": {
+          "threshold": 0.73392,
+          "total_cost": 41758.33
+        },
+        "15.0": {
+          "threshold": 0.745576,
+          "total_cost": 54020.29
+        },
+        "25.0": {
+          "threshold": 0.764857,
+          "total_cost": 76916.79
+        },
+        "40.0": {
+          "threshold": 0.793015,
+          "total_cost": 106260.78
+        },
+        "60.0": {
+          "threshold": 0.852111,
+          "total_cost": 138677.4
+        },
+        "100.0": {
+          "threshold": 0.945678,
+          "total_cost": 187678.33
+        }
+      }
+    },
+    "xgboost": {
+      "best_threshold": 0.527085,
+      "review_fee": 15.0,
+      "best_total_cost": 15115.84,
+      "cost_curve": [
+        {
+          "threshold": 0.00065,
+          "missed_fraud_cost": 0.0,
+          "false_alarm_cost": 182025.0,
+          "total_cost": 182025.0,
+          "fp": 12135,
+          "fn": 0,
+          "tp": 832
+        },
+        {
+          "threshold": 0.00076,
+          "missed_fraud_cost": 0.0,
+          "false_alarm_cost": 170250.0,
+          "total_cost": 170250.0,
+          "fp": 11350,
+          "fn": 0,
+          "tp": 832
+        },
+        {
+          "threshold": 0.00089,
+          "missed_fraud_cost": 0.0,
+          "false_alarm_cost": 158475.0,
+          "total_cost": 158475.0,
+          "fp": 10565,
+          "fn": 0,
+          "tp": 832
+        },
+        {
+          "threshold": 0.00106,
+          "missed_fraud_cost": 0.0,
+          "false_alarm_cost": 146700.0,
+          "total_cost": 146700.0,
+          "fp": 9780,
+          "fn": 0,
+          "tp": 832
+        },
+        {
+          "threshold": 0.00127,
+          "missed_fraud_cost": 0.0,
+          "false_alarm_cost": 134925.0,
+          "total_cost": 134925.0,
+          "fp": 8995,
+          "fn": 0,
+          "tp": 832
+        },
+        {
+          "threshold": 0.0016,
+          "missed_fraud_cost": 0.0,
+          "false_alarm_cost": 123150.0,
+          "total_cost": 123150.0,
+          "fp": 8210,
+          "fn": 0,
+          "tp": 832
+        },
+        {
+          "threshold": 0.00202,
+          "missed_fraud_cost": 0.0,
+          "false_alarm_cost": 111375.0,
+          "total_cost": 111375.0,
+          "fp": 7425,
+          "fn": 0,
+          "tp": 832
+        },
+        {
+          "threshold": 0.00262,
+          "missed_fraud_cost": 0.0,
+          "false_alarm_cost": 99600.0,
+          "total_cost": 99600.0,
+          "fp": 6640,
+          "fn": 0,
+          "tp": 832
+        },
+        {
+          "threshold": 0.00352,
+          "missed_fraud_cost": 0.0,
+          "false_alarm_cost": 87825.0,
+          "total_cost": 87825.0,
+          "fp": 5855,
+          "fn": 0,
+          "tp": 832
+        },
+        {
+          "threshold": 0.00492,
+          "missed_fraud_cost": 0.0,
+          "false_alarm_cost": 76050.0,
+          "total_cost": 76050.0,
+          "fp": 5070,
+          "fn": 0,
+          "tp": 832
+        },
+        {
+          "threshold": 0.00718,
+          "missed_fraud_cost": 37.02,
+          "false_alarm_cost": 64290.0,
+          "total_cost": 64327.02,
+          "fp": 4286,
+          "fn": 2,
+          "tp": 830
+        },
+        {
+          "threshold": 0.01047,
+          "missed_fraud_cost": 194.96,
+          "false_alarm_cost": 54510.0,
+          "total_cost": 54704.96,
+          "fp": 3634,
+          "fn": 4,
+          "tp": 828
+        },
+        {
+          "threshold": 0.01531,
+          "missed_fraud_cost": 291.7,
+          "false_alarm_cost": 44715.0,
+          "total_cost": 45006.7,
+          "fp": 2981,
+          "fn": 5,
+          "tp": 827
+        },
+        {
+          "threshold": 0.02477,
+          "missed_fraud_cost": 2036.8,
+          "false_alarm_cost": 35745.0,
+          "total_cost": 37781.8,
+          "fp": 2383,
+          "fn": 10,
+          "tp": 822
+        },
+        {
+          "threshold": 0.0391,
+          "missed_fraud_cost": 2081.67,
+          "false_alarm_cost": 29115.0,
+          "total_cost": 31196.67,
+          "fp": 1941,
+          "fn": 12,
+          "tp": 820
+        },
+        {
+          "threshold": 0.05432,
+          "missed_fraud_cost": 2120.91,
+          "false_alarm_cost": 24600.0,
+          "total_cost": 26720.91,
+          "fp": 1640,
+          "fn": 14,
+          "tp": 818
+        },
+        {
+          "threshold": 0.07402,
+          "missed_fraud_cost": 2970.48,
+          "false_alarm_cost": 21225.0,
+          "total_cost": 24195.48,
+          "fp": 1415,
+          "fn": 17,
+          "tp": 815
+        },
+        {
+          "threshold": 0.09864,
+          "missed_fraud_cost": 2970.48,
+          "false_alarm_cost": 18375.0,
+          "total_cost": 21345.48,
+          "fp": 1225,
+          "fn": 17,
+          "tp": 815
+        },
+        {
+          "threshold": 0.12327,
+          "missed_fraud_cost": 3267.3,
+          "false_alarm_cost": 16290.0,
+          "total_cost": 19557.3,
+          "fp": 1086,
+          "fn": 21,
+          "tp": 811
+        },
+        {
+          "threshold": 0.14789,
+          "missed_fraud_cost": 3544.05,
+          "false_alarm_cost": 14910.0,
+          "total_cost": 18454.05,
+          "fp": 994,
+          "fn": 24,
+          "tp": 808
+        },
+        {
+          "threshold": 0.17477,
+          "missed_fraud_cost": 3707.82,
+          "false_alarm_cost": 13620.0,
+          "total_cost": 17327.82,
+          "fp": 908,
+          "fn": 26,
+          "tp": 806
+        },
+        {
+          "threshold": 0.20206,
+          "missed_fraud_cost": 4840.12,
+          "false_alarm_cost": 12540.0,
+          "total_cost": 17380.12,
+          "fp": 836,
+          "fn": 27,
+          "tp": 805
+        },
+        {
+          "threshold": 0.23161,
+          "missed_fraud_cost": 4840.12,
+          "false_alarm_cost": 11700.0,
+          "total_cost": 16540.12,
+          "fp": 780,
+          "fn": 27,
+          "tp": 805
+        },
+        {
+          "threshold": 0.25623,
+          "missed_fraud_cost": 5532.28,
+          "false_alarm_cost": 11145.0,
+          "total_cost": 16677.28,
+          "fp": 743,
+          "fn": 30,
+          "tp": 802
+        },
+        {
+          "threshold": 0.28578,
+          "missed_fraud_cost": 6294.69,
+          "false_alarm_cost": 10410.0,
+          "total_cost": 16704.69,
+          "fp": 694,
+          "fn": 33,
+          "tp": 799
+        },
+        {
+          "threshold": 0.31533,
+          "missed_fraud_cost": 6333.4,
+          "false_alarm_cost": 9855.0,
+          "total_cost": 16188.4,
+          "fp": 657,
+          "fn": 35,
+          "tp": 797
+        },
+        {
+          "threshold": 0.33995,
+          "missed_fraud_cost": 7417.62,
+          "false_alarm_cost": 9375.0,
+          "total_cost": 16792.62,
+          "fp": 625,
+          "fn": 37,
+          "tp": 795
+        },
+        {
+          "threshold": 0.3695,
+          "missed_fraud_cost": 7417.62,
+          "false_alarm_cost": 8865.0,
+          "total_cost": 16282.62,
+          "fp": 591,
+          "fn": 37,
+          "tp": 795
+        },
+        {
+          "threshold": 0.39905,
+          "missed_fraud_cost": 8075.58,
+          "false_alarm_cost": 8370.0,
+          "total_cost": 16445.58,
+          "fp": 558,
+          "fn": 39,
+          "tp": 793
+        },
+        {
+          "threshold": 0.42859,
+          "missed_fraud_cost": 8082.82,
+          "false_alarm_cost": 7950.0,
+          "total_cost": 16032.82,
+          "fp": 530,
+          "fn": 40,
+          "tp": 792
+        },
+        {
+          "threshold": 0.45322,
+          "missed_fraud_cost": 8132.06,
+          "false_alarm_cost": 7620.0,
+          "total_cost": 15752.06,
+          "fp": 508,
+          "fn": 43,
+          "tp": 789
+        },
+        {
+          "threshold": 0.48276,
+          "missed_fraud_cost": 8644.31,
+          "false_alarm_cost": 7095.0,
+          "total_cost": 15739.31,
+          "fp": 473,
+          "fn": 47,
+          "tp": 785
+        },
+        {
+          "threshold": 0.51231,
+          "missed_fraud_cost": 8665.84,
+          "false_alarm_cost": 6720.0,
+          "total_cost": 15385.84,
+          "fp": 448,
+          "fn": 48,
+          "tp": 784
+        },
+        {
+          "threshold": 0.54186,
+          "missed_fraud_cost": 8918.8,
+          "false_alarm_cost": 6285.0,
+          "total_cost": 15203.8,
+          "fp": 419,
+          "fn": 50,
+          "tp": 782
+        },
+        {
+          "threshold": 0.56648,
+          "missed_fraud_cost": 9651.89,
+          "false_alarm_cost": 6030.0,
+          "total_cost": 15681.89,
+          "fp": 402,
+          "fn": 52,
+          "tp": 780
+        },
+        {
+          "threshold": 0.59603,
+          "missed_fraud_cost": 9694.71,
+          "false_alarm_cost": 5790.0,
+          "total_cost": 15484.71,
+          "fp": 386,
+          "fn": 55,
+          "tp": 777
+        },
+        {
+          "threshold": 0.62558,
+          "missed_fraud_cost": 10580.41,
+          "false_alarm_cost": 5445.0,
+          "total_cost": 16025.41,
+          "fp": 363,
+          "fn": 56,
+          "tp": 776
+        },
+        {
+          "threshold": 0.65513,
+          "missed_fraud_cost": 10616.95,
+          "false_alarm_cost": 5055.0,
+          "total_cost": 15671.95,
+          "fp": 337,
+          "fn": 58,
+          "tp": 774
+        },
+        {
+          "threshold": 0.68467,
+          "missed_fraud_cost": 12468.48,
+          "false_alarm_cost": 4755.0,
+          "total_cost": 17223.48,
+          "fp": 317,
+          "fn": 61,
+          "tp": 771
+        },
+        {
+          "threshold": 0.71342,
+          "missed_fraud_cost": 12664.39,
+          "false_alarm_cost": 4395.0,
+          "total_cost": 17059.39,
+          "fp": 293,
+          "fn": 65,
+          "tp": 767
+        },
+        {
+          "threshold": 0.73884,
+          "missed_fraud_cost": 12932.95,
+          "false_alarm_cost": 4185.0,
+          "total_cost": 17117.95,
+          "fp": 279,
+          "fn": 67,
+          "tp": 765
+        },
+        {
+          "threshold": 0.76839,
+          "missed_fraud_cost": 14915.89,
+          "false_alarm_cost": 3825.0,
+          "total_cost": 18740.89,
+          "fp": 255,
+          "fn": 73,
+          "tp": 759
+        },
+        {
+          "threshold": 0.79794,
+          "missed_fraud_cost": 16924.48,
+          "false_alarm_cost": 3345.0,
+          "total_cost": 20269.48,
+          "fp": 223,
+          "fn": 77,
+          "tp": 755
+        },
+        {
+          "threshold": 0.82749,
+          "missed_fraud_cost": 16947.19,
+          "false_alarm_cost": 3000.0,
+          "total_cost": 19947.19,
+          "fp": 200,
+          "fn": 78,
+          "tp": 754
+        },
+        {
+          "threshold": 0.85704,
+          "missed_fraud_cost": 18473.15,
+          "false_alarm_cost": 2730.0,
+          "total_cost": 21203.15,
+          "fp": 182,
+          "fn": 82,
+          "tp": 750
+        },
+        {
+          "threshold": 0.88166,
+          "missed_fraud_cost": 19728.18,
+          "false_alarm_cost": 2520.0,
+          "total_cost": 22248.18,
+          "fp": 168,
+          "fn": 85,
+          "tp": 747
+        },
+        {
+          "threshold": 0.91121,
+          "missed_fraud_cost": 23509.12,
+          "false_alarm_cost": 2145.0,
+          "total_cost": 25654.12,
+          "fp": 143,
+          "fn": 96,
+          "tp": 736
+        },
+        {
+          "threshold": 0.94075,
+          "missed_fraud_cost": 29129.83,
+          "false_alarm_cost": 1650.0,
+          "total_cost": 30779.83,
+          "fp": 110,
+          "fn": 114,
+          "tp": 718
+        },
+        {
+          "threshold": 0.96538,
+          "missed_fraud_cost": 39827.48,
+          "false_alarm_cost": 1125.0,
+          "total_cost": 40952.48,
+          "fp": 75,
+          "fn": 135,
+          "tp": 697
+        },
+        {
+          "threshold": 0.99178,
+          "missed_fraud_cost": 71976.75,
+          "false_alarm_cost": 375.0,
+          "total_cost": 72351.75,
+          "fp": 25,
+          "fn": 189,
+          "tp": 643
+        },
+        {
+          "threshold": 1.0,
+          "missed_fraud_cost": 440207.5,
+          "false_alarm_cost": 0.0,
+          "total_cost": 440207.5,
+          "fp": 0,
+          "fn": 817,
+          "tp": 15
+        }
+      ],
+      "optimal_by_review_fee": {
+        "5.0": {
+          "threshold": 0.182362,
+          "total_cost": 8132.82
+        },
+        "10.0": {
+          "threshold": 0.241457,
+          "total_cost": 12470.12
+        },
+        "15.0": {
+          "threshold": 0.527085,
+          "total_cost": 15115.84
+        },
+        "25.0": {
+          "threshold": 0.655126,
+          "total_cost": 19041.95
+        },
+        "40.0": {
+          "threshold": 0.728995,
+          "total_cost": 24074.72
+        },
+        "60.0": {
+          "threshold": 0.827487,
+          "total_cost": 28947.19
+        },
+        "100.0": {
+          "threshold": 0.886583,
+          "total_cost": 36328.18
+        }
+      }
+    },
+    "xgboost_smotenc": {
+      "best_threshold": 0.069095,
+      "review_fee": 15.0,
+      "best_total_cost": 10955.5,
+      "cost_curve": [
+        {
+          "threshold": 0.0011,
+          "missed_fraud_cost": 109.87,
+          "false_alarm_cost": 182040.0,
+          "total_cost": 182149.87,
+          "fp": 12136,
+          "fn": 1,
+          "tp": 831
+        },
+        {
+          "threshold": 0.00118,
+          "missed_fraud_cost": 109.87,
+          "false_alarm_cost": 170265.0,
+          "total_cost": 170374.87,
+          "fp": 11351,
+          "fn": 1,
+          "tp": 831
+        },
+        {
+          "threshold": 0.00128,
+          "missed_fraud_cost": 206.61,
+          "false_alarm_cost": 158505.0,
+          "total_cost": 158711.61,
+          "fp": 10567,
+          "fn": 2,
+          "tp": 830
+        },
+        {
+          "threshold": 0.00141,
+          "missed_fraud_cost": 215.84,
+          "false_alarm_cost": 146745.0,
+          "total_cost": 146960.84,
+          "fp": 9783,
+          "fn": 3,
+          "tp": 829
+        },
+        {
+          "threshold": 0.00155,
+          "missed_fraud_cost": 215.84,
+          "false_alarm_cost": 134970.0,
+          "total_cost": 135185.84,
+          "fp": 8998,
+          "fn": 3,
+          "tp": 829
+        },
+        {
+          "threshold": 0.00172,
+          "missed_fraud_cost": 215.84,
+          "false_alarm_cost": 123195.0,
+          "total_cost": 123410.84,
+          "fp": 8213,
+          "fn": 3,
+          "tp": 829
+        },
+        {
+          "threshold": 0.00193,
+          "missed_fraud_cost": 215.84,
+          "false_alarm_cost": 111420.0,
+          "total_cost": 111635.84,
+          "fp": 7428,
+          "fn": 3,
+          "tp": 829
+        },
+        {
+          "threshold": 0.00219,
+          "missed_fraud_cost": 233.65,
+          "false_alarm_cost": 99660.0,
+          "total_cost": 99893.65,
+          "fp": 6644,
+          "fn": 4,
+          "tp": 828
+        },
+        {
+          "threshold": 0.00255,
+          "missed_fraud_cost": 233.65,
+          "false_alarm_cost": 87885.0,
+          "total_cost": 88118.65,
+          "fp": 5859,
+          "fn": 4,
+          "tp": 828
+        },
+        {
+          "threshold": 0.00301,
+          "missed_fraud_cost": 242.83,
+          "false_alarm_cost": 76125.0,
+          "total_cost": 76367.83,
+          "fp": 5075,
+          "fn": 5,
+          "tp": 827
+        },
+        {
+          "threshold": 0.00367,
+          "missed_fraud_cost": 281.94,
+          "false_alarm_cost": 64365.0,
+          "total_cost": 64646.94,
+          "fp": 4291,
+          "fn": 7,
+          "tp": 825
+        },
+        {
+          "threshold": 0.00473,
+          "missed_fraud_cost": 368.43,
+          "false_alarm_cost": 52635.0,
+          "total_cost": 53003.43,
+          "fp": 3509,
+          "fn": 10,
+          "tp": 822
+        },
+        {
+          "threshold": 0.00634,
+          "missed_fraud_cost": 425.67,
+          "false_alarm_cost": 40905.0,
+          "total_cost": 41330.67,
+          "fp": 2727,
+          "fn": 13,
+          "tp": 819
+        },
+        {
+          "threshold": 0.00953,
+          "missed_fraud_cost": 1384.5,
+          "false_alarm_cost": 29190.0,
+          "total_cost": 30574.5,
+          "fp": 1946,
+          "fn": 17,
+          "tp": 815
+        },
+        {
+          "threshold": 0.01492,
+          "missed_fraud_cost": 3010.44,
+          "false_alarm_cost": 20490.0,
+          "total_cost": 23500.44,
+          "fp": 1366,
+          "fn": 21,
+          "tp": 811
+        },
+        {
+          "threshold": 0.02545,
+          "missed_fraud_cost": 3366.31,
+          "false_alarm_cost": 13620.0,
+          "total_cost": 16986.31,
+          "fp": 908,
+          "fn": 26,
+          "tp": 806
+        },
+        {
+          "threshold": 0.04447,
+          "missed_fraud_cost": 4819.35,
+          "false_alarm_cost": 8970.0,
+          "total_cost": 13789.35,
+          "fp": 598,
+          "fn": 35,
+          "tp": 797
+        },
+        {
+          "threshold": 0.06796,
+          "missed_fraud_cost": 4985.5,
+          "false_alarm_cost": 6045.0,
+          "total_cost": 11030.5,
+          "fp": 403,
+          "fn": 44,
+          "tp": 788
+        },
+        {
+          "threshold": 0.09372,
+          "missed_fraud_cost": 8298.82,
+          "false_alarm_cost": 4650.0,
+          "total_cost": 12948.82,
+          "fp": 310,
+          "fn": 55,
+          "tp": 777
+        },
+        {
+          "threshold": 0.11834,
+          "missed_fraud_cost": 10519.39,
+          "false_alarm_cost": 3675.0,
+          "total_cost": 14194.39,
+          "fp": 245,
+          "fn": 66,
+          "tp": 766
+        },
+        {
+          "threshold": 0.14789,
+          "missed_fraud_cost": 11093.18,
+          "false_alarm_cost": 2955.0,
+          "total_cost": 14048.18,
+          "fp": 197,
+          "fn": 72,
+          "tp": 760
+        },
+        {
+          "threshold": 0.17251,
+          "missed_fraud_cost": 12072.76,
+          "false_alarm_cost": 2475.0,
+          "total_cost": 14547.76,
+          "fp": 165,
+          "fn": 75,
+          "tp": 757
+        },
+        {
+          "threshold": 0.20206,
+          "missed_fraud_cost": 13845.4,
+          "false_alarm_cost": 2055.0,
+          "total_cost": 15900.4,
+          "fp": 137,
+          "fn": 78,
+          "tp": 754
+        },
+        {
+          "threshold": 0.23161,
+          "missed_fraud_cost": 15739.46,
+          "false_alarm_cost": 1785.0,
+          "total_cost": 17524.46,
+          "fp": 119,
+          "fn": 86,
+          "tp": 746
+        },
+        {
+          "threshold": 0.26116,
+          "missed_fraud_cost": 18419.21,
+          "false_alarm_cost": 1620.0,
+          "total_cost": 20039.21,
+          "fp": 108,
+          "fn": 90,
+          "tp": 742
+        },
+        {
+          "threshold": 0.2907,
+          "missed_fraud_cost": 19250.13,
+          "false_alarm_cost": 1470.0,
+          "total_cost": 20720.13,
+          "fp": 98,
+          "fn": 93,
+          "tp": 739
+        },
+        {
+          "threshold": 0.32025,
+          "missed_fraud_cost": 21072.39,
+          "false_alarm_cost": 1350.0,
+          "total_cost": 22422.39,
+          "fp": 90,
+          "fn": 97,
+          "tp": 735
+        },
+        {
+          "threshold": 0.3498,
+          "missed_fraud_cost": 21859.31,
+          "false_alarm_cost": 1170.0,
+          "total_cost": 23029.31,
+          "fp": 78,
+          "fn": 99,
+          "tp": 733
+        },
+        {
+          "threshold": 0.37935,
+          "missed_fraud_cost": 23728.37,
+          "false_alarm_cost": 1125.0,
+          "total_cost": 24853.37,
+          "fp": 75,
+          "fn": 103,
+          "tp": 729
+        },
+        {
+          "threshold": 0.40397,
+          "missed_fraud_cost": 27127.7,
+          "false_alarm_cost": 1065.0,
+          "total_cost": 28192.7,
+          "fp": 71,
+          "fn": 109,
+          "tp": 723
+        },
+        {
+          "threshold": 0.43352,
+          "missed_fraud_cost": 30789.72,
+          "false_alarm_cost": 960.0,
+          "total_cost": 31749.72,
+          "fp": 64,
+          "fn": 117,
+          "tp": 715
+        },
+        {
+          "threshold": 0.46307,
+          "missed_fraud_cost": 32602.55,
+          "false_alarm_cost": 795.0,
+          "total_cost": 33397.55,
+          "fp": 53,
+          "fn": 123,
+          "tp": 709
+        },
+        {
+          "threshold": 0.49261,
+          "missed_fraud_cost": 35411.18,
+          "false_alarm_cost": 735.0,
+          "total_cost": 36146.18,
+          "fp": 49,
+          "fn": 130,
+          "tp": 702
+        },
+        {
+          "threshold": 0.52216,
+          "missed_fraud_cost": 37835.41,
+          "false_alarm_cost": 645.0,
+          "total_cost": 38480.41,
+          "fp": 43,
+          "fn": 136,
+          "tp": 696
+        },
+        {
+          "threshold": 0.55171,
+          "missed_fraud_cost": 42575.19,
+          "false_alarm_cost": 555.0,
+          "total_cost": 43130.19,
+          "fp": 37,
+          "fn": 142,
+          "tp": 690
+        },
+        {
+          "threshold": 0.58126,
+          "missed_fraud_cost": 49463.88,
+          "false_alarm_cost": 495.0,
+          "total_cost": 49958.88,
+          "fp": 33,
+          "fn": 151,
+          "tp": 681
+        },
+        {
+          "threshold": 0.6108,
+          "missed_fraud_cost": 55335.63,
+          "false_alarm_cost": 495.0,
+          "total_cost": 55830.63,
+          "fp": 33,
+          "fn": 160,
+          "tp": 672
+        },
+        {
+          "threshold": 0.64035,
+          "missed_fraud_cost": 63623.03,
+          "false_alarm_cost": 435.0,
+          "total_cost": 64058.03,
+          "fp": 29,
+          "fn": 173,
+          "tp": 659
+        },
+        {
+          "threshold": 0.6699,
+          "missed_fraud_cost": 65556.77,
+          "false_alarm_cost": 360.0,
+          "total_cost": 65916.77,
+          "fp": 24,
+          "fn": 178,
+          "tp": 654
+        },
+        {
+          "threshold": 0.69945,
+          "missed_fraud_cost": 71226.86,
+          "false_alarm_cost": 330.0,
+          "total_cost": 71556.86,
+          "fp": 22,
+          "fn": 185,
+          "tp": 647
+        },
+        {
+          "threshold": 0.72407,
+          "missed_fraud_cost": 75212.57,
+          "false_alarm_cost": 255.0,
+          "total_cost": 75467.57,
+          "fp": 17,
+          "fn": 191,
+          "tp": 641
+        },
+        {
+          "threshold": 0.75362,
+          "missed_fraud_cost": 80325.49,
+          "false_alarm_cost": 180.0,
+          "total_cost": 80505.49,
+          "fp": 12,
+          "fn": 201,
+          "tp": 631
+        },
+        {
+          "threshold": 0.78317,
+          "missed_fraud_cost": 89182.43,
+          "false_alarm_cost": 150.0,
+          "total_cost": 89332.43,
+          "fp": 10,
+          "fn": 215,
+          "tp": 617
+        },
+        {
+          "threshold": 0.81271,
+          "missed_fraud_cost": 93495.3,
+          "false_alarm_cost": 120.0,
+          "total_cost": 93615.3,
+          "fp": 8,
+          "fn": 225,
+          "tp": 607
+        },
+        {
+          "threshold": 0.84226,
+          "missed_fraud_cost": 102691.31,
+          "false_alarm_cost": 75.0,
+          "total_cost": 102766.31,
+          "fp": 5,
+          "fn": 240,
+          "tp": 592
+        },
+        {
+          "threshold": 0.87181,
+          "missed_fraud_cost": 113495.05,
+          "false_alarm_cost": 60.0,
+          "total_cost": 113555.05,
+          "fp": 4,
+          "fn": 259,
+          "tp": 573
+        },
+        {
+          "threshold": 0.90136,
+          "missed_fraud_cost": 123033.89,
+          "false_alarm_cost": 15.0,
+          "total_cost": 123048.89,
+          "fp": 1,
+          "fn": 274,
+          "tp": 558
+        },
+        {
+          "threshold": 0.92598,
+          "missed_fraud_cost": 140173.3,
+          "false_alarm_cost": 0.0,
+          "total_cost": 140173.3,
+          "fp": 0,
+          "fn": 301,
+          "tp": 531
+        },
+        {
+          "threshold": 0.95553,
+          "missed_fraud_cost": 172902.15,
+          "false_alarm_cost": 0.0,
+          "total_cost": 172902.15,
+          "fp": 0,
+          "fn": 351,
+          "tp": 481
+        },
+        {
+          "threshold": 0.98361,
+          "missed_fraud_cost": 220697.6,
+          "false_alarm_cost": 0.0,
+          "total_cost": 220697.6,
+          "fp": 0,
+          "fn": 426,
+          "tp": 406
+        },
+        {
+          "threshold": 0.99995,
+          "missed_fraud_cost": 445103.28,
+          "false_alarm_cost": 0.0,
+          "total_cost": 445103.28,
+          "fp": 0,
+          "fn": 819,
+          "tp": 13
+        }
+      ],
+      "optimal_by_review_fee": {
+        "5.0": {
+          "threshold": 0.069095,
+          "total_cost": 6975.5
+        },
+        "10.0": {
+          "threshold": 0.069095,
+          "total_cost": 8965.5
+        },
+        "15.0": {
+          "threshold": 0.069095,
+          "total_cost": 10955.5
+        },
+        "25.0": {
+          "threshold": 0.069095,
+          "total_cost": 14935.5
+        },
+        "40.0": {
+          "threshold": 0.182362,
+          "total_cost": 18232.76
+        },
+        "60.0": {
+          "threshold": 0.182362,
+          "total_cost": 21312.76
+        },
+        "100.0": {
+          "threshold": 0.206985,
+          "total_cost": 27264.02
+        }
+      }
+    }
+  }
+}
