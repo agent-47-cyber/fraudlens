@@ -5,7 +5,7 @@ import { Shell } from "@/components/Shell";
 export const metadata: Metadata = {
   title: "FraudLens — Explainable Fraud Detection Console",
   description:
-    "Analyst console for explainable credit card fraud detection using XGBoost SHAP and a grounded local AI investigator. Uses simulated Sparkov transaction data.",
+    "Analyst console for explainable credit card fraud detection using XGBoost SHAP and a self-hosted open model (Qwen3 8B). Uses simulated Sparkov transaction data.",
 };
 
 export default function RootLayout({

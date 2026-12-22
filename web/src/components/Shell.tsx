@@ -73,6 +73,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             {health ? (
               <span className="rounded-md border border-line bg-elev px-2.5 py-1 tabular-nums text-ink">
                 {health.champion_model} · LLM: {health.llm_mode}
+                {health.llm_mode === "live" ? ` (${health.llm_model})` : ""}
               </span>
             ) : offline ? (
               <span className="rounded-md border border-fraud/50 bg-fraud/10 px-2.5 py-1 text-fraud">

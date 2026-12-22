@@ -1,6 +1,6 @@
 # FraudLens
 
-**Explainable credit card fraud detection with a grounded local AI investigator.**
+**Explainable credit card fraud detection with a grounded self-hosted open model (Qwen3 8B) investigator.**
 
 > **Simulated Data Disclosure:** FraudLens is trained and evaluated on the **Sparkov simulated credit card transaction dataset** (Kaggle: `kartik2112/fraud-detection`). All transactions, merchants, cardholders, and fraud labels are **synthetic**. This project is built for portfolio, educational, and interview purposes only — never for real financial decisions.
 
@@ -13,7 +13,7 @@ Imbalanced fraud detection systems fail in three ways:
 2. **Wrong optimization target:** F1 or `0.50` thresholds ignore asymmetric dollar loss — missing a `$900` fraud costs far more than a `$15` analyst review.
 3. **Opaque alerts & hallucinated LLM narratives:** Analysts need exact feature attributions (`pred_contribs` SHAP) and tool-grounded summaries where every number is verified before a human decides **Approve** or **Block**.
 
-FraudLens solves all three with a single shared feature module (`shared/features.py`), strict chronological training on Google Colab (T4 + 50 GB RAM), a Dockerized FastAPI scoring + local Ollama (`qwen3:14b`) agent backend, and a calm dark Next.js analyst console.
+FraudLens solves all three with a single shared feature module (`shared/features.py`), strict chronological training on Google Colab (T4 + 50 GB RAM), a Dockerized FastAPI scoring + self-hosted open model (Qwen3 8B) agent backend, and a calm dark Next.js analyst console.
 
 ---
 
@@ -30,7 +30,7 @@ flowchart LR
     AR --> SC["api/app/scoring.py<br/>XGBoost + pred_contribs SHAP"]
     SF["shared/features.py"] --> SC
     SC --> AG["api/app/investigator.py<br/>3 tools + numeric verifier"]
-    AG <--> OL["Ollama /api/chat<br/>qwen3:14b (num_ctx=8192)"]
+    AG <--> OL["Self-hosted open model<br/>Qwen3 8B (Ollama, num_ctx=8192)"]
     SC --> AU["api/app/audit.py<br/>SQLite Audit Log"]
   end
 
@@ -108,14 +108,14 @@ Or double-click `start.bat`.
 cd web && npm run build
 ```
 
-### Generate Saved Qwen Reports (Optional, Local Ollama or Colab URL)
+### Generate Saved Qwen Reports (Self-hosted Open Model via Ollama)
 
 ```powershell
-# Against local Ollama (use qwen3:8b if 12 GB VRAM is tight)
-.\.venv\Scripts\python.exe -m ml.generate_saved_reports --base-url http://localhost:11434 --model qwen3:14b
+# Against a self-hosted open model (Qwen3 8B) Ollama endpoint
+.\.venv\Scripts\python.exe -m ml.generate_saved_reports --base-url http://localhost:11434 --model qwen3:8b
 ```
 
-Public deployments run with `LLM_MODE=saved`, labelling saved Qwen reports `"Generated earlier by Qwen3 14B"` and unsaved cases `"Generated from SHAP template"`.
+Public deployments run with `LLM_MODE=saved`, labelling saved reports `"Generated earlier by self-hosted open model (Qwen3 8B)"` and unsaved cases `"Generated from SHAP template"`.
 
 ---
 

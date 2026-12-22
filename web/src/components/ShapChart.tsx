@@ -1,6 +1,6 @@
 "use client";
 
-import { ShapReason } from "@/lib/api";
+import { ShapReason, readableCategory } from "@/lib/api";
 
 export function ShapChart({
   reasons,
@@ -40,7 +40,7 @@ export function ShapChart({
                 <span className="font-medium text-ink">
                   {r.feature}
                   <span className="ml-2 font-normal text-muted">
-                    ({String(r.value)})
+                    ({r.feature === "category" ? readableCategory(String(r.value)) : String(r.value)})
                   </span>
                 </span>
                 <span

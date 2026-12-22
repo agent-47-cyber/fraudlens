@@ -9,7 +9,7 @@
 - **Forbidden Inputs (blocked by `FORBIDDEN_COLUMNS` & tests):** `cc_num`, `first`, `last`, `trans_num`, `street`, `merchant`, `city`, `state`, `zip`, `job`, `dob`, `trans_date_trans_time`, `unix_time`, `is_fraud`
 - **Pinned Environment:** Python `3.12.10` local / `3.13.18` Colab, `numpy==2.1.3`, `pandas==2.2.3`, `scipy==1.15.2`, `scikit-learn==1.6.1`, `xgboost==2.1.4`, `imbalanced-learn==0.13.0`, `pyarrow==19.0.1`
 - **Explanations:** Exact TreeSHAP via XGBoost `pred_contribs=True` (no external SHAP runtime overhead on free CPU hosting)
-- **AI Investigator Layer:** Optional local Ollama `/api/chat` (`qwen3:14b`, `num_ctx=8192`) with 3 tools (`card_history`, `shap_reasons`, `similar_cases`), hidden thinking text, numeric verification with 1 retry, and deterministic SHAP-template fallback. **The LLM never modifies the risk score.**
+- **AI Investigator Layer:** Optional self-hosted open model (Qwen3 8B) via Ollama `/api/chat` (`num_ctx=8192`) with 3 tools (`card_history`, `shap_reasons`, `similar_cases`), hidden thinking text, numeric + format verification with 1 retry, and deterministic SHAP-template fallback. **The LLM never modifies the risk score.**
 
 ## Intended Use
 - **Primary use:** Portfolio demonstration and educational walkthrough of leak-free fraud ML engineering, cost-sensitive thresholding, SHAP explainability, and tool-grounded LLM agents.

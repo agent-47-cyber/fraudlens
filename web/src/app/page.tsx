@@ -9,6 +9,7 @@ import {
   fetchJson,
   formatMoney,
   formatPct,
+  readableCategory,
 } from "@/lib/api";
 
 interface CasesResponse {
@@ -249,7 +250,7 @@ export default function LiveFeedPage() {
                   <td className="whitespace-nowrap px-4 py-3 tabular-nums text-muted">
                     {c.trans_date_trans_time}
                   </td>
-                  <td className="px-4 py-3 text-ink">{c.category}</td>
+                  <td className="px-4 py-3 text-ink">{readableCategory(c.category)}</td>
                   <td className="px-4 py-3 text-right font-medium tabular-nums text-ink">
                     {formatMoney(c.amt)}
                   </td>

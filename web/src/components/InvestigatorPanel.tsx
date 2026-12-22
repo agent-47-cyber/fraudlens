@@ -96,6 +96,12 @@ export function InvestigatorPanel({
         </div>
       )}
 
+      {running && steps.length === 0 && (
+        <div className="mb-4 rounded-md border border-line bg-elev px-3 py-2 text-xs text-muted">
+          Waiting for self-hosted open model to call tools...
+        </div>
+      )}
+
       {steps.length > 0 && (
         <div className="mb-4 space-y-2">
           <div className="text-xs font-medium uppercase tracking-wider text-muted">
@@ -106,7 +112,14 @@ export function InvestigatorPanel({
               key={`${s.tool}-${idx}`}
               className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-elev px-3 py-2 text-sm"
             >
-              <span className="font-mono text-xs text-accent">{s.tool}()</span>
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-xs text-accent">{s.tool}()</span>
+                {(s.source === "system" || s.note) && (
+                  <span className="rounded border border-line bg-canvas px-1.5 py-0.5 text-[10px] font-medium text-muted">
+                    {s.note || "added by system"}
+                  </span>
+                )}
+              </div>
               <span className="text-ink">{s.summary}</span>
             </div>
           ))}
@@ -122,6 +135,13 @@ export function InvestigatorPanel({
             <span className="rounded border border-line bg-elev px-2 py-0.5 text-muted">
               {result.numeric_check_passed ? "Numbers verified" : "Template fallback"}
             </span>
+            {result.tools_called_by_model && (
+              <span className="rounded border border-line bg-elev px-2 py-0.5 text-muted">
+                {result.tools_added_by_system && result.tools_added_by_system.length > 0
+                  ? `${result.tools_called_by_model.length}/3 called by model, ${result.tools_added_by_system.length} added by system`
+                  : `${result.tools_called_by_model.length}/3 tools called by model`}
+              </span>
+            )}
             {result.generated_at && (
               <span className="text-muted tabular-nums">
                 {new Date(result.generated_at).toLocaleString()}
@@ -136,20 +156,33 @@ export function InvestigatorPanel({
             <p className="text-sm text-ink">{result.report.summary}</p>
           </div>
 
-          <div>
-            <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
-              Evidence
-            </h3>
-            <ul className="list-disc space-y-1 pl-5 text-sm text-ink">
-              {result.report.evidence.map((item, i) => (
-                <li key={i}>{item}</li>
-              ))}
-            </ul>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-md border border-fraud/30 bg-fraud/[0.04] p-3">
+              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-fraud">
+                Evidence for Fraud
+              </h3>
+              <ul className="list-disc space-y-1 pl-5 text-sm text-ink">
+                {result.report.evidence_for_fraud.map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-md border border-line bg-elev p-3">
+              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
+                Evidence Against
+              </h3>
+              <ul className="list-disc space-y-1 pl-5 text-sm text-ink">
+                {result.report.evidence_against.map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="rounded-md border border-line bg-elev px-3 py-2.5">
             <h3 className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted">
-              Recommendation (Human decides)
+              Recommendation
             </h3>
             <p className="text-sm text-ink">{result.report.recommendation}</p>
           </div>

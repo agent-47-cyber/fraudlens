@@ -1,6 +1,1944 @@
 {
-  "generated_at": null,
-  "model_name": null,
-  "note": "No live Qwen reports saved yet. Run ml/generate_saved_reports.py against a running Ollama endpoint (qwen3:14b or qwen3:8b) to populate.",
-  "cases": {}
+  "generated_at": "2026-12-22T18:16:10.613005+00:00",
+  "model_name": "qwen3:8b",
+  "cases": {
+    "TX-0000076": {
+      "case_id": "TX-0000076",
+      "model_name": "qwen3:8b",
+      "source_label": "Generated earlier by self-hosted open model (Qwen3 8B)",
+      "generated_at": "2026-12-22T18:07:53.940300+00:00",
+      "numeric_check_passed": true,
+      "tools_called_by_model": [
+        "card_history",
+        "shap_reasons",
+        "similar_cases"
+      ],
+      "tools_added_by_system": [],
+      "steps": [
+        {
+          "tool": "card_history",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "2074 prior tx(s), avg $96.05 (0.78x avg), 1 in last 24h",
+          "result": {
+            "card_id": "9df9de407c67bf91",
+            "prior_tx_count": 2074,
+            "current_amt": 74.52,
+            "past_avg_amt": 96.05,
+            "amount_vs_avg_ratio": 0.78,
+            "past_max_amt": 989.31,
+            "tx_count_1h": 0,
+            "tx_count_24h": 1,
+            "secs_since_last_tx": 43809,
+            "mins_since_last_tx": 730.1,
+            "hours_since_last_tx": 12.17,
+            "recent_transactions": [
+              {
+                "trans_date_trans_time": "2020-06-19 06:35:03",
+                "unix_time": 1371623703,
+                "amt": 87.99,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "merchant": "fraud_Volkman-Predovic",
+                "lat": 40.1008,
+                "long": -80.0652,
+                "merch_lat": 39.564612,
+                "merch_long": -79.697843
+              },
+              {
+                "trans_date_trans_time": "2020-06-19 21:11:25",
+                "unix_time": 1371676285,
+                "amt": 64.04,
+                "category": "entertainment",
+                "category_readable": "entertainment",
+                "merchant": "fraud_Kassulke Inc",
+                "lat": 40.1008,
+                "long": -80.0652,
+                "merch_lat": 39.694972,
+                "merch_long": -79.944608
+              },
+              {
+                "trans_date_trans_time": "2020-06-19 21:34:44",
+                "unix_time": 1371677684,
+                "amt": 56.93,
+                "category": "food_dining",
+                "category_readable": "food and dining",
+                "merchant": "fraud_Powlowski-Weimann",
+                "lat": 40.1008,
+                "long": -80.0652,
+                "merch_lat": 40.733289,
+                "merch_long": -80.004039
+              },
+              {
+                "trans_date_trans_time": "2020-06-19 22:22:06",
+                "unix_time": 1371680526,
+                "amt": 87.22,
+                "category": "entertainment",
+                "category_readable": "entertainment",
+                "merchant": "fraud_Douglas-White",
+                "lat": 40.1008,
+                "long": -80.0652,
+                "merch_lat": 39.568304,
+                "merch_long": -79.27479100000001
+              },
+              {
+                "trans_date_trans_time": "2020-06-20 00:12:15",
+                "unix_time": 1371687135,
+                "amt": 102.49,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "merchant": "fraud_Reichert, Huels and Hoppe",
+                "lat": 40.1008,
+                "long": -80.0652,
+                "merch_lat": 39.571849,
+                "merch_long": -79.957256
+              },
+              {
+                "trans_date_trans_time": "2020-06-20 04:15:45",
+                "unix_time": 1371701745,
+                "amt": 103.02,
+                "category": "misc_net",
+                "category_readable": "online miscellaneous",
+                "merchant": "fraud_Flatley-Durgan",
+                "lat": 40.1008,
+                "long": -80.0652,
+                "merch_lat": 40.143808,
+                "merch_long": -80.705483
+              },
+              {
+                "trans_date_trans_time": "2020-06-20 04:48:27",
+                "unix_time": 1371703707,
+                "amt": 40.33,
+                "category": "misc_pos",
+                "category_readable": "in-store miscellaneous",
+                "merchant": "fraud_Torp-Lemke",
+                "lat": 40.1008,
+                "long": -80.0652,
+                "merch_lat": 40.955991,
+                "merch_long": -79.089929
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 00:28:13",
+                "unix_time": 1371774493,
+                "amt": 49.07,
+                "category": "misc_pos",
+                "category_readable": "in-store miscellaneous",
+                "merchant": "fraud_Monahan, Bogisich and Ledner",
+                "lat": 40.1008,
+                "long": -80.0652,
+                "merch_lat": 40.441128000000006,
+                "merch_long": -79.76875600000001
+              }
+            ]
+          }
+        },
+        {
+          "tool": "shap_reasons",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "score 0.0000 (0.00%) vs threshold 0.0691 -> APPROVE",
+          "result": {
+            "case_id": "TX-0000076",
+            "risk_score": 1.6e-05,
+            "risk_score_pct": 0.0,
+            "threshold": 0.069095,
+            "threshold_pct": 6.91,
+            "decision": "approve",
+            "amt": 74.52,
+            "past_avg_amt": 96.05,
+            "amount_vs_avg_ratio": 0.78,
+            "category": "personal_care",
+            "category_readable": "personal care",
+            "hour": 12,
+            "distance_km": 13.2,
+            "top_reasons": [
+              {
+                "feature": "amt",
+                "value": 74.52,
+                "shap_value": -2.385952,
+                "direction": "decreases_risk",
+                "description": "Transaction amount of $74.52 lowered fraud risk",
+                "value_readable": 74.52
+              },
+              {
+                "feature": "hour",
+                "value": 12.0,
+                "shap_value": -1.609784,
+                "direction": "decreases_risk",
+                "description": "Transaction hour (12:00) lowered fraud risk",
+                "value_readable": 12.0
+              },
+              {
+                "feature": "tx_count_24h",
+                "value": 1.0,
+                "shap_value": -1.343878,
+                "direction": "decreases_risk",
+                "description": "1 prior transaction(s) in the last 24h lowered risk",
+                "value_readable": 1.0
+              },
+              {
+                "feature": "day_of_week",
+                "value": 6.0,
+                "shap_value": -1.245648,
+                "direction": "decreases_risk",
+                "description": "Day of week (Sunday) lowered fraud risk",
+                "value_readable": 6.0
+              },
+              {
+                "feature": "distance_km",
+                "value": 13.188,
+                "shap_value": -0.910666,
+                "direction": "decreases_risk",
+                "description": "Cardholder-to-merchant distance (13.2 km) lowered fraud risk",
+                "value_readable": 13.188
+              }
+            ]
+          }
+        },
+        {
+          "tool": "similar_cases",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "0/5 nearest training-period cases were fraud",
+          "result": {
+            "source_split": "train_only",
+            "k": 5,
+            "fraud_count_in_similar": 0,
+            "fraud_rate_in_similar": 0.0,
+            "cases": [
+              {
+                "case_id": "TR-592041",
+                "is_fraud": 0,
+                "amt": 67.85,
+                "category": "personal_care",
+                "category_readable": "personal care",
+                "hour": 12,
+                "distance_km": 30.2,
+                "amt_vs_past_avg": 0.72,
+                "tx_count_24h": 1,
+                "similarity_distance": 0.601
+              },
+              {
+                "case_id": "TR-497209",
+                "is_fraud": 0,
+                "amt": 74.8,
+                "category": "personal_care",
+                "category_readable": "personal care",
+                "hour": 16,
+                "distance_km": 14.2,
+                "amt_vs_past_avg": 0.78,
+                "tx_count_24h": 2,
+                "similarity_distance": 0.747
+              },
+              {
+                "case_id": "TR-1025995",
+                "is_fraud": 0,
+                "amt": 78.91,
+                "category": "personal_care",
+                "category_readable": "personal care",
+                "hour": 12,
+                "distance_km": 22.7,
+                "amt_vs_past_avg": 1.25,
+                "tx_count_24h": 0,
+                "similarity_distance": 0.75
+              },
+              {
+                "case_id": "TR-751392",
+                "is_fraud": 0,
+                "amt": 73.82,
+                "category": "personal_care",
+                "category_readable": "personal care",
+                "hour": 16,
+                "distance_km": 23.0,
+                "amt_vs_past_avg": 0.73,
+                "tx_count_24h": 1,
+                "similarity_distance": 0.78
+              },
+              {
+                "case_id": "TR-812019",
+                "is_fraud": 0,
+                "amt": 85.53,
+                "category": "personal_care",
+                "category_readable": "personal care",
+                "hour": 12,
+                "distance_km": 17.3,
+                "amt_vs_past_avg": 0.9,
+                "tx_count_24h": 3,
+                "similarity_distance": 0.811
+              }
+            ]
+          }
+        }
+      ],
+      "report": {
+        "summary": "This $74.52 personal care purchase is 0.78x the card's $96.05 past average.",
+        "evidence_for_fraud": [],
+        "evidence_against": [
+          "0 of 5 similar training cases were fraud."
+        ],
+        "recommendation": "Approve. The transaction amount, hour, 24-hour transaction count, day of week, and cardholder-to-merchant distance all contributed to lowering fraud risk. Final decision: human analyst."
+      }
+    },
+    "TX-0001956": {
+      "case_id": "TX-0001956",
+      "model_name": "qwen3:8b",
+      "source_label": "Generated earlier by self-hosted open model (Qwen3 8B)",
+      "generated_at": "2026-12-22T18:08:38.876622+00:00",
+      "numeric_check_passed": true,
+      "tools_called_by_model": [
+        "card_history",
+        "shap_reasons",
+        "similar_cases"
+      ],
+      "tools_added_by_system": [],
+      "steps": [
+        {
+          "tool": "card_history",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "2542 prior tx(s), avg $56.91 (16.37x avg), 4 in last 24h",
+          "result": {
+            "card_id": "340d21eed1ee658e",
+            "prior_tx_count": 2542,
+            "current_amt": 931.82,
+            "past_avg_amt": 56.91,
+            "amount_vs_avg_ratio": 16.37,
+            "past_max_amt": 1843.51,
+            "tx_count_1h": 2,
+            "tx_count_24h": 4,
+            "secs_since_last_tx": 823,
+            "mins_since_last_tx": 13.7,
+            "hours_since_last_tx": 0.23,
+            "recent_transactions": [
+              {
+                "trans_date_trans_time": "2020-06-20 15:31:23",
+                "unix_time": 1371742283,
+                "amt": 23.33,
+                "category": "food_dining",
+                "category_readable": "food and dining",
+                "merchant": "fraud_Konopelski, Schneider and Hartmann",
+                "lat": 30.459,
+                "long": -90.9027,
+                "merch_lat": 29.721103000000003,
+                "merch_long": -91.008619
+              },
+              {
+                "trans_date_trans_time": "2020-06-20 16:34:48",
+                "unix_time": 1371746088,
+                "amt": 27.1,
+                "category": "home",
+                "category_readable": "home goods",
+                "merchant": "fraud_Pollich LLC",
+                "lat": 30.459,
+                "long": -90.9027,
+                "merch_lat": 30.996366,
+                "merch_long": -91.068983
+              },
+              {
+                "trans_date_trans_time": "2020-06-20 17:53:48",
+                "unix_time": 1371750828,
+                "amt": 48.64,
+                "category": "food_dining",
+                "category_readable": "food and dining",
+                "merchant": "fraud_Kuhn Group",
+                "lat": 30.459,
+                "long": -90.9027,
+                "merch_lat": 30.065191,
+                "merch_long": -90.52219
+              },
+              {
+                "trans_date_trans_time": "2020-06-20 20:33:05",
+                "unix_time": 1371760385,
+                "amt": 2.45,
+                "category": "shopping_pos",
+                "category_readable": "in-store shopping",
+                "merchant": "fraud_Pacocha-Bauch",
+                "lat": 30.459,
+                "long": -90.9027,
+                "merch_lat": 29.70144,
+                "merch_long": -91.383033
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 02:16:56",
+                "unix_time": 1371781016,
+                "amt": 10.24,
+                "category": "gas_transport",
+                "category_readable": "gas and transport",
+                "merchant": "fraud_Tillman, Dickinson and Labadie",
+                "lat": 30.459,
+                "long": -90.9027,
+                "merch_lat": 29.700456,
+                "merch_long": -91.361632
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 03:59:46",
+                "unix_time": 1371787186,
+                "amt": 10.2,
+                "category": "gas_transport",
+                "category_readable": "gas and transport",
+                "merchant": "fraud_Koss and Sons",
+                "lat": 30.459,
+                "long": -90.9027,
+                "merch_lat": 31.363252000000003,
+                "merch_long": -89.932309
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 22:38:55",
+                "unix_time": 1371854335,
+                "amt": 1077.69,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "merchant": "fraud_Heathcote, Yost and Kertzmann",
+                "lat": 30.459,
+                "long": -90.9027,
+                "merch_lat": 31.204974,
+                "merch_long": -90.261595
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 23:21:44",
+                "unix_time": 1371856904,
+                "amt": 1128.26,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "merchant": "fraud_Kuhic LLC",
+                "lat": 30.459,
+                "long": -90.9027,
+                "merch_lat": 30.354797,
+                "merch_long": -91.146131
+              }
+            ]
+          }
+        },
+        {
+          "tool": "shap_reasons",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "score 0.9637 (96.37%) vs threshold 0.0691 -> FLAG",
+          "result": {
+            "case_id": "TX-0001956",
+            "risk_score": 0.963696,
+            "risk_score_pct": 96.37,
+            "threshold": 0.069095,
+            "threshold_pct": 6.91,
+            "decision": "flag",
+            "amt": 931.82,
+            "past_avg_amt": 56.91,
+            "amount_vs_avg_ratio": 16.37,
+            "category": "shopping_net",
+            "category_readable": "online shopping",
+            "hour": 23,
+            "distance_km": 84.6,
+            "top_reasons": [
+              {
+                "feature": "amt",
+                "value": 931.82,
+                "shap_value": 6.95512,
+                "direction": "increases_risk",
+                "description": "Transaction amount of $931.82 raised fraud risk",
+                "value_readable": 931.82
+              },
+              {
+                "feature": "hour",
+                "value": 23.0,
+                "shap_value": 1.364901,
+                "direction": "increases_risk",
+                "description": "Transaction hour (23:00) raised fraud risk",
+                "value_readable": 23.0
+              },
+              {
+                "feature": "day_of_week",
+                "value": 6.0,
+                "shap_value": -0.991173,
+                "direction": "decreases_risk",
+                "description": "Day of week (Sunday) lowered fraud risk",
+                "value_readable": 6.0
+              },
+              {
+                "feature": "age",
+                "value": 26.0,
+                "shap_value": -0.970362,
+                "direction": "decreases_risk",
+                "description": "Cardholder age (26 yrs) lowered fraud risk",
+                "value_readable": 26.0
+              },
+              {
+                "feature": "category",
+                "value": "shopping_net",
+                "shap_value": -0.745333,
+                "direction": "decreases_risk",
+                "description": "Merchant category 'online shopping' lowered fraud risk",
+                "value_readable": "online shopping"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "similar_cases",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "5/5 nearest training-period cases were fraud",
+          "result": {
+            "source_split": "train_only",
+            "k": 5,
+            "fraud_count_in_similar": 5,
+            "fraud_rate_in_similar": 1.0,
+            "cases": [
+              {
+                "case_id": "TR-089933",
+                "is_fraud": 1,
+                "amt": 1014.39,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "hour": 23,
+                "distance_km": 53.1,
+                "amt_vs_past_avg": 13.65,
+                "tx_count_24h": 6,
+                "similarity_distance": 1.905
+              },
+              {
+                "case_id": "TR-321068",
+                "is_fraud": 1,
+                "amt": 1107.96,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "hour": 23,
+                "distance_km": 40.9,
+                "amt_vs_past_avg": 14.72,
+                "tx_count_24h": 2,
+                "similarity_distance": 2.047
+              },
+              {
+                "case_id": "TR-432095",
+                "is_fraud": 1,
+                "amt": 1153.58,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "hour": 22,
+                "distance_km": 71.5,
+                "amt_vs_past_avg": 12.79,
+                "tx_count_24h": 2,
+                "similarity_distance": 2.153
+              },
+              {
+                "case_id": "TR-975620",
+                "is_fraud": 1,
+                "amt": 1080.62,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "hour": 23,
+                "distance_km": 85.8,
+                "amt_vs_past_avg": 15.34,
+                "tx_count_24h": 4,
+                "similarity_distance": 2.262
+              },
+              {
+                "case_id": "TR-683310",
+                "is_fraud": 1,
+                "amt": 918.05,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "hour": 23,
+                "distance_km": 78.6,
+                "amt_vs_past_avg": 12.91,
+                "tx_count_24h": 5,
+                "similarity_distance": 2.278
+              }
+            ]
+          }
+        }
+      ],
+      "report": {
+        "summary": "This $931.82 online shopping purchase is 16.37x the card's $56.91 past average.",
+        "evidence_for_fraud": [
+          "Transaction amount of $931.82 raised fraud risk",
+          "Transaction hour (23:00) raised fraud risk",
+          "5 of 5 similar training cases were fraud."
+        ],
+        "evidence_against": [
+          "Day of week (Sunday) lowered fraud risk",
+          "Cardholder age (26 yrs) lowered fraud risk"
+        ],
+        "recommendation": "Block. This transaction has a high risk score (96.37%) due to a large amount, late hour, and no similar cases being non-fraud. Final decision: human analyst."
+      }
+    },
+    "TX-0002650": {
+      "case_id": "TX-0002650",
+      "model_name": "qwen3:8b",
+      "source_label": "Generated earlier by self-hosted open model (Qwen3 8B)",
+      "generated_at": "2026-12-22T18:09:09.882806+00:00",
+      "numeric_check_passed": true,
+      "tools_called_by_model": [
+        "card_history",
+        "shap_reasons",
+        "similar_cases"
+      ],
+      "tools_added_by_system": [],
+      "steps": [
+        {
+          "tool": "card_history",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "1558 prior tx(s), avg $87.13 (11.11x avg), 5 in last 24h",
+          "result": {
+            "card_id": "d72fbc3ec729a516",
+            "prior_tx_count": 1558,
+            "current_amt": 967.86,
+            "past_avg_amt": 87.13,
+            "amount_vs_avg_ratio": 11.11,
+            "past_max_amt": 2025.15,
+            "tx_count_1h": 0,
+            "tx_count_24h": 5,
+            "secs_since_last_tx": 3769,
+            "mins_since_last_tx": 62.8,
+            "hours_since_last_tx": 1.05,
+            "recent_transactions": [
+              {
+                "trans_date_trans_time": "2020-06-21 00:07:09",
+                "unix_time": 1371773229,
+                "amt": 9.18,
+                "category": "misc_pos",
+                "category_readable": "in-store miscellaneous",
+                "merchant": "fraud_Kemmer-Buckridge",
+                "lat": 27.633000000000003,
+                "long": -80.4031,
+                "merch_lat": 26.705832,
+                "merch_long": -80.392034
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 01:00:08",
+                "unix_time": 1371776408,
+                "amt": 977.01,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "merchant": "fraud_Kassulke PLC",
+                "lat": 27.633000000000003,
+                "long": -80.4031,
+                "merch_lat": 26.888686,
+                "merch_long": -80.834389
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 01:53:35",
+                "unix_time": 1371779615,
+                "amt": 1210.91,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "merchant": "fraud_Schumm PLC",
+                "lat": 27.633000000000003,
+                "long": -80.4031,
+                "merch_lat": 28.216707,
+                "merch_long": -79.855648
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 23:16:12",
+                "unix_time": 1371856572,
+                "amt": 22.55,
+                "category": "health_fitness",
+                "category_readable": "health and fitness",
+                "merchant": "fraud_Thompson-Gleason",
+                "lat": 27.633000000000003,
+                "long": -80.4031,
+                "merch_lat": 28.396402,
+                "merch_long": -80.819469
+              },
+              {
+                "trans_date_trans_time": "2020-06-22 01:18:02",
+                "unix_time": 1371863882,
+                "amt": 8.39,
+                "category": "misc_pos",
+                "category_readable": "in-store miscellaneous",
+                "merchant": "fraud_Yost, Block and Koepp",
+                "lat": 27.633000000000003,
+                "long": -80.4031,
+                "merch_lat": 27.059901,
+                "merch_long": -80.32383
+              },
+              {
+                "trans_date_trans_time": "2020-06-22 01:54:33",
+                "unix_time": 1371866073,
+                "amt": 353.08,
+                "category": "grocery_pos",
+                "category_readable": "in-store grocery",
+                "merchant": "fraud_Osinski, Ledner and Leuschke",
+                "lat": 27.633000000000003,
+                "long": -80.4031,
+                "merch_lat": 28.256217,
+                "merch_long": -80.914551
+              },
+              {
+                "trans_date_trans_time": "2020-06-22 03:48:20",
+                "unix_time": 1371872900,
+                "amt": 13.25,
+                "category": "grocery_net",
+                "category_readable": "online grocery",
+                "merchant": "fraud_Skiles-Ankunding",
+                "lat": 27.633000000000003,
+                "long": -80.4031,
+                "merch_lat": 27.874482,
+                "merch_long": -80.381534
+              },
+              {
+                "trans_date_trans_time": "2020-06-22 03:55:36",
+                "unix_time": 1371873336,
+                "amt": 777.45,
+                "category": "shopping_pos",
+                "category_readable": "in-store shopping",
+                "merchant": "fraud_Kuhn LLC",
+                "lat": 27.633000000000003,
+                "long": -80.4031,
+                "merch_lat": 27.913215,
+                "merch_long": -80.423565
+              }
+            ]
+          }
+        },
+        {
+          "tool": "shap_reasons",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "score 0.8675 (86.75%) vs threshold 0.0691 -> FLAG",
+          "result": {
+            "case_id": "TX-0002650",
+            "risk_score": 0.867507,
+            "risk_score_pct": 86.75,
+            "threshold": 0.069095,
+            "threshold_pct": 6.91,
+            "decision": "flag",
+            "amt": 967.86,
+            "past_avg_amt": 87.13,
+            "amount_vs_avg_ratio": 11.11,
+            "category": "shopping_net",
+            "category_readable": "online shopping",
+            "hour": 4,
+            "distance_km": 86.3,
+            "top_reasons": [
+              {
+                "feature": "amt",
+                "value": 967.86,
+                "shap_value": 7.010077,
+                "direction": "increases_risk",
+                "description": "Transaction amount of $967.86 raised fraud risk",
+                "value_readable": 967.86
+              },
+              {
+                "feature": "day_of_week",
+                "value": 0.0,
+                "shap_value": -1.329595,
+                "direction": "decreases_risk",
+                "description": "Day of week (Monday) lowered fraud risk",
+                "value_readable": 0.0
+              },
+              {
+                "feature": "category",
+                "value": "shopping_net",
+                "shap_value": -0.725707,
+                "direction": "decreases_risk",
+                "description": "Merchant category 'online shopping' lowered fraud risk",
+                "value_readable": "online shopping"
+              },
+              {
+                "feature": "tx_count_24h",
+                "value": 5.0,
+                "shap_value": -0.384572,
+                "direction": "decreases_risk",
+                "description": "5 prior transaction(s) in the last 24h lowered risk",
+                "value_readable": 5.0
+              },
+              {
+                "feature": "hour",
+                "value": 4.0,
+                "shap_value": -0.383133,
+                "direction": "decreases_risk",
+                "description": "Transaction hour (04:00) lowered fraud risk",
+                "value_readable": 4.0
+              }
+            ]
+          }
+        },
+        {
+          "tool": "similar_cases",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "0/5 nearest training-period cases were fraud",
+          "result": {
+            "source_split": "train_only",
+            "k": 5,
+            "fraud_count_in_similar": 0,
+            "fraud_rate_in_similar": 0.0,
+            "cases": [
+              {
+                "case_id": "TR-917439",
+                "is_fraud": 0,
+                "amt": 803.46,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "hour": 7,
+                "distance_km": 109.9,
+                "amt_vs_past_avg": 11.76,
+                "tx_count_24h": 7,
+                "similarity_distance": 1.836
+              },
+              {
+                "case_id": "TR-885887",
+                "is_fraud": 0,
+                "amt": 959.84,
+                "category": "misc_pos",
+                "category_readable": "in-store miscellaneous",
+                "hour": 6,
+                "distance_km": 87.4,
+                "amt_vs_past_avg": 12.4,
+                "tx_count_24h": 8,
+                "similarity_distance": 1.932
+              },
+              {
+                "case_id": "TR-794036",
+                "is_fraud": 0,
+                "amt": 848.62,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "hour": 16,
+                "distance_km": 89.1,
+                "amt_vs_past_avg": 9.27,
+                "tx_count_24h": 6,
+                "similarity_distance": 2.07
+              },
+              {
+                "case_id": "TR-272395",
+                "is_fraud": 0,
+                "amt": 814.96,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "hour": 17,
+                "distance_km": 89.3,
+                "amt_vs_past_avg": 12.11,
+                "tx_count_24h": 5,
+                "similarity_distance": 2.234
+              },
+              {
+                "case_id": "TR-038922",
+                "is_fraud": 0,
+                "amt": 972.24,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "hour": 14,
+                "distance_km": 110.0,
+                "amt_vs_past_avg": 9.68,
+                "tx_count_24h": 2,
+                "similarity_distance": 2.236
+              }
+            ]
+          }
+        }
+      ],
+      "report": {
+        "summary": "This $967.86 online shopping purchase is 11.11x the card's $87.13 past average.",
+        "evidence_for_fraud": [
+          "Transaction amount of $967.86 raised fraud risk"
+        ],
+        "evidence_against": [
+          "0 of 5 similar training cases were fraud."
+        ],
+        "recommendation": "Block. The transaction amount significantly exceeds the card's past average, raising substantial fraud risk. Final decision: human analyst."
+      }
+    },
+    "TX-0000264": {
+      "case_id": "TX-0000264",
+      "model_name": "qwen3:8b",
+      "source_label": "Generated earlier by self-hosted open model (Qwen3 8B)",
+      "generated_at": "2026-12-22T18:11:02.171724+00:00",
+      "numeric_check_passed": true,
+      "tools_called_by_model": [
+        "card_history",
+        "shap_reasons",
+        "similar_cases"
+      ],
+      "tools_added_by_system": [],
+      "steps": [
+        {
+          "tool": "card_history",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "3081 prior tx(s), avg $88.98 (0.65x avg), 9 in last 24h",
+          "result": {
+            "card_id": "84892a2ed0e0b2aa",
+            "prior_tx_count": 3081,
+            "current_amt": 57.53,
+            "past_avg_amt": 88.98,
+            "amount_vs_avg_ratio": 0.65,
+            "past_max_amt": 2004.44,
+            "tx_count_1h": 0,
+            "tx_count_24h": 9,
+            "secs_since_last_tx": 4729,
+            "mins_since_last_tx": 78.8,
+            "hours_since_last_tx": 1.31,
+            "recent_transactions": [
+              {
+                "trans_date_trans_time": "2020-06-20 17:37:06",
+                "unix_time": 1371749826,
+                "amt": 38.17,
+                "category": "kids_pets",
+                "category_readable": "kids and pets",
+                "merchant": "fraud_Windler LLC",
+                "lat": 40.6152,
+                "long": -74.415,
+                "merch_lat": 39.998266,
+                "merch_long": -73.947175
+              },
+              {
+                "trans_date_trans_time": "2020-06-20 18:15:41",
+                "unix_time": 1371752141,
+                "amt": 74.32,
+                "category": "food_dining",
+                "category_readable": "food and dining",
+                "merchant": "fraud_Jast and Sons",
+                "lat": 40.6152,
+                "long": -74.415,
+                "merch_lat": 40.14587,
+                "merch_long": -74.074434
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 00:53:51",
+                "unix_time": 1371776031,
+                "amt": 25.31,
+                "category": "grocery_net",
+                "category_readable": "online grocery",
+                "merchant": "fraud_Tromp, Kerluke and Glover",
+                "lat": 40.6152,
+                "long": -74.415,
+                "merch_lat": 40.73965,
+                "merch_long": -73.600738
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 02:09:38",
+                "unix_time": 1371780578,
+                "amt": 88.81,
+                "category": "gas_transport",
+                "category_readable": "gas and transport",
+                "merchant": "fraud_Luettgen PLC",
+                "lat": 40.6152,
+                "long": -74.415,
+                "merch_lat": 39.80447,
+                "merch_long": -75.26110600000001
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 02:23:40",
+                "unix_time": 1371781420,
+                "amt": 212.65,
+                "category": "grocery_pos",
+                "category_readable": "in-store grocery",
+                "merchant": "fraud_Doyle Ltd",
+                "lat": 40.6152,
+                "long": -74.415,
+                "merch_lat": 40.750788,
+                "merch_long": -74.06619599999999
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 03:47:03",
+                "unix_time": 1371786423,
+                "amt": 216.6,
+                "category": "grocery_pos",
+                "category_readable": "in-store grocery",
+                "merchant": "fraud_Kiehn-Emmerich",
+                "lat": 40.6152,
+                "long": -74.415,
+                "merch_lat": 40.418716,
+                "merch_long": -74.724707
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 07:27:24",
+                "unix_time": 1371799644,
+                "amt": 207.15,
+                "category": "grocery_pos",
+                "category_readable": "in-store grocery",
+                "merchant": "fraud_Lockman Ltd",
+                "lat": 40.6152,
+                "long": -74.415,
+                "merch_lat": 41.466578000000005,
+                "merch_long": -74.610431
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 12:26:10",
+                "unix_time": 1371817570,
+                "amt": 134.39,
+                "category": "home",
+                "category_readable": "home goods",
+                "merchant": "fraud_Ernser-Feest",
+                "lat": 40.6152,
+                "long": -74.415,
+                "merch_lat": 40.196876,
+                "merch_long": -74.407686
+              }
+            ]
+          }
+        },
+        {
+          "tool": "shap_reasons",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "score 0.0001 (0.01%) vs threshold 0.0691 -> APPROVE",
+          "result": {
+            "case_id": "TX-0000264",
+            "risk_score": 0.000112,
+            "risk_score_pct": 0.01,
+            "threshold": 0.069095,
+            "threshold_pct": 6.91,
+            "decision": "approve",
+            "amt": 57.53,
+            "past_avg_amt": 88.98,
+            "amount_vs_avg_ratio": 0.65,
+            "category": "kids_pets",
+            "category_readable": "kids and pets",
+            "hour": 13,
+            "distance_km": 72.2,
+            "top_reasons": [
+              {
+                "feature": "amt",
+                "value": 57.53,
+                "shap_value": -2.567669,
+                "direction": "decreases_risk",
+                "description": "Transaction amount of $57.53 lowered fraud risk",
+                "value_readable": 57.53
+              },
+              {
+                "feature": "hour",
+                "value": 13.0,
+                "shap_value": -1.120761,
+                "direction": "decreases_risk",
+                "description": "Transaction hour (13:00) lowered fraud risk",
+                "value_readable": 13.0
+              },
+              {
+                "feature": "day_of_week",
+                "value": 6.0,
+                "shap_value": -1.051381,
+                "direction": "decreases_risk",
+                "description": "Day of week (Sunday) lowered fraud risk",
+                "value_readable": 6.0
+              },
+              {
+                "feature": "secs_since_last_tx",
+                "value": 4729.0,
+                "shap_value": -0.955926,
+                "direction": "decreases_risk",
+                "description": "Time since last card transaction (1.3 hours) lowered risk",
+                "value_readable": 4729.0
+              },
+              {
+                "feature": "tx_count_24h",
+                "value": 9.0,
+                "shap_value": -0.715855,
+                "direction": "decreases_risk",
+                "description": "9 prior transaction(s) in the last 24h lowered risk",
+                "value_readable": 9.0
+              }
+            ]
+          }
+        },
+        {
+          "tool": "similar_cases",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "0/5 nearest training-period cases were fraud",
+          "result": {
+            "source_split": "train_only",
+            "k": 5,
+            "fraud_count_in_similar": 0,
+            "fraud_rate_in_similar": 0.0,
+            "cases": [
+              {
+                "case_id": "TR-751059",
+                "is_fraud": 0,
+                "amt": 50.69,
+                "category": "kids_pets",
+                "category_readable": "kids and pets",
+                "hour": 14,
+                "distance_km": 82.7,
+                "amt_vs_past_avg": 0.53,
+                "tx_count_24h": 8,
+                "similarity_distance": 0.537
+              },
+              {
+                "case_id": "TR-818296",
+                "is_fraud": 0,
+                "amt": 27.46,
+                "category": "kids_pets",
+                "category_readable": "kids and pets",
+                "hour": 13,
+                "distance_km": 56.7,
+                "amt_vs_past_avg": 0.35,
+                "tx_count_24h": 9,
+                "similarity_distance": 0.615
+              },
+              {
+                "case_id": "TR-881630",
+                "is_fraud": 0,
+                "amt": 15.66,
+                "category": "kids_pets",
+                "category_readable": "kids and pets",
+                "hour": 14,
+                "distance_km": 82.7,
+                "amt_vs_past_avg": 0.17,
+                "tx_count_24h": 10,
+                "similarity_distance": 0.636
+              },
+              {
+                "case_id": "TR-378277",
+                "is_fraud": 0,
+                "amt": 27.7,
+                "category": "kids_pets",
+                "category_readable": "kids and pets",
+                "hour": 13,
+                "distance_km": 68.7,
+                "amt_vs_past_avg": 0.46,
+                "tx_count_24h": 8,
+                "similarity_distance": 0.648
+              },
+              {
+                "case_id": "TR-555938",
+                "is_fraud": 0,
+                "amt": 53.94,
+                "category": "kids_pets",
+                "category_readable": "kids and pets",
+                "hour": 13,
+                "distance_km": 70.6,
+                "amt_vs_past_avg": 0.57,
+                "tx_count_24h": 8,
+                "similarity_distance": 0.659
+              }
+            ]
+          }
+        }
+      ],
+      "report": {
+        "summary": "This $57.53 kids and pets purchase is 0.65x the card's $88.98 past average.",
+        "evidence_for_fraud": [],
+        "evidence_against": [
+          "0 of 5 similar training cases were fraud."
+        ],
+        "recommendation": "Approve. The transaction amount, time since last transaction, and day of week all contributed to lowering fraud risk. Final decision: human analyst."
+      }
+    },
+    "TX-0000276": {
+      "case_id": "TX-0000276",
+      "model_name": "qwen3:8b",
+      "source_label": "Generated earlier by self-hosted open model (Qwen3 8B)",
+      "generated_at": "2026-12-22T18:11:37.482354+00:00",
+      "numeric_check_passed": true,
+      "tools_called_by_model": [
+        "card_history",
+        "shap_reasons",
+        "similar_cases"
+      ],
+      "tools_added_by_system": [],
+      "steps": [
+        {
+          "tool": "card_history",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "2574 prior tx(s), avg $58.36 (1.76x avg), 4 in last 24h",
+          "result": {
+            "card_id": "9a34aec9dabef516",
+            "prior_tx_count": 2574,
+            "current_amt": 102.43,
+            "past_avg_amt": 58.36,
+            "amount_vs_avg_ratio": 1.76,
+            "past_max_amt": 3436.85,
+            "tx_count_1h": 0,
+            "tx_count_24h": 4,
+            "secs_since_last_tx": 18674,
+            "mins_since_last_tx": 311.2,
+            "hours_since_last_tx": 5.19,
+            "recent_transactions": [
+              {
+                "trans_date_trans_time": "2020-06-19 10:38:12",
+                "unix_time": 1371638292,
+                "amt": 114.42,
+                "category": "gas_transport",
+                "category_readable": "gas and transport",
+                "merchant": "fraud_Lind, Huel and McClure",
+                "lat": 39.7562,
+                "long": -98.4462,
+                "merch_lat": 39.225279,
+                "merch_long": -98.531017
+              },
+              {
+                "trans_date_trans_time": "2020-06-19 18:15:28",
+                "unix_time": 1371665728,
+                "amt": 85.64,
+                "category": "entertainment",
+                "category_readable": "entertainment",
+                "merchant": "fraud_Wilkinson Ltd",
+                "lat": 39.7562,
+                "long": -98.4462,
+                "merch_lat": 40.427367,
+                "merch_long": -98.935193
+              },
+              {
+                "trans_date_trans_time": "2020-06-19 20:17:03",
+                "unix_time": 1371673023,
+                "amt": 3.06,
+                "category": "shopping_pos",
+                "category_readable": "in-store shopping",
+                "merchant": "fraud_Lesch Ltd",
+                "lat": 39.7562,
+                "long": -98.4462,
+                "merch_lat": 39.965644,
+                "merch_long": -98.103638
+              },
+              {
+                "trans_date_trans_time": "2020-06-20 05:20:31",
+                "unix_time": 1371705631,
+                "amt": 139.43,
+                "category": "grocery_pos",
+                "category_readable": "in-store grocery",
+                "merchant": "fraud_Goodwin-Nitzsche",
+                "lat": 39.7562,
+                "long": -98.4462,
+                "merch_lat": 39.064588,
+                "merch_long": -98.403363
+              },
+              {
+                "trans_date_trans_time": "2020-06-20 19:56:49",
+                "unix_time": 1371758209,
+                "amt": 55.05,
+                "category": "health_fitness",
+                "category_readable": "health and fitness",
+                "merchant": "fraud_Torphy-Kertzmann",
+                "lat": 39.7562,
+                "long": -98.4462,
+                "merch_lat": 39.913574,
+                "merch_long": -98.711662
+              },
+              {
+                "trans_date_trans_time": "2020-06-20 22:38:28",
+                "unix_time": 1371767908,
+                "amt": 471.07,
+                "category": "misc_pos",
+                "category_readable": "in-store miscellaneous",
+                "merchant": "fraud_Bruen-Yost",
+                "lat": 39.7562,
+                "long": -98.4462,
+                "merch_lat": 40.432969,
+                "merch_long": -97.581995
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 06:16:07",
+                "unix_time": 1371795367,
+                "amt": 41.33,
+                "category": "gas_transport",
+                "category_readable": "gas and transport",
+                "merchant": "fraud_Marks Inc",
+                "lat": 39.7562,
+                "long": -98.4462,
+                "merch_lat": 40.311743,
+                "merch_long": -98.975228
+              },
+              {
+                "trans_date_trans_time": "2020-06-21 08:36:54",
+                "unix_time": 1371803814,
+                "amt": 108.55,
+                "category": "grocery_pos",
+                "category_readable": "in-store grocery",
+                "merchant": "fraud_Hackett-Lueilwitz",
+                "lat": 39.7562,
+                "long": -98.4462,
+                "merch_lat": 38.809689,
+                "merch_long": -99.41096
+              }
+            ]
+          }
+        },
+        {
+          "tool": "shap_reasons",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "score 0.0001 (0.01%) vs threshold 0.0691 -> APPROVE",
+          "result": {
+            "case_id": "TX-0000276",
+            "risk_score": 5.8e-05,
+            "risk_score_pct": 0.01,
+            "threshold": 0.069095,
+            "threshold_pct": 6.91,
+            "decision": "approve",
+            "amt": 102.43,
+            "past_avg_amt": 58.36,
+            "amount_vs_avg_ratio": 1.76,
+            "category": "entertainment",
+            "category_readable": "entertainment",
+            "hour": 13,
+            "distance_km": 83.3,
+            "top_reasons": [
+              {
+                "feature": "amt",
+                "value": 102.43,
+                "shap_value": -2.171035,
+                "direction": "decreases_risk",
+                "description": "Transaction amount of $102.43 lowered fraud risk",
+                "value_readable": 102.43
+              },
+              {
+                "feature": "category",
+                "value": "entertainment",
+                "shap_value": -1.757817,
+                "direction": "decreases_risk",
+                "description": "Merchant category 'entertainment' lowered fraud risk",
+                "value_readable": "entertainment"
+              },
+              {
+                "feature": "day_of_week",
+                "value": 6.0,
+                "shap_value": -1.057542,
+                "direction": "decreases_risk",
+                "description": "Day of week (Sunday) lowered fraud risk",
+                "value_readable": 6.0
+              },
+              {
+                "feature": "hour",
+                "value": 13.0,
+                "shap_value": -0.743347,
+                "direction": "decreases_risk",
+                "description": "Transaction hour (13:00) lowered fraud risk",
+                "value_readable": 13.0
+              },
+              {
+                "feature": "tx_count_24h",
+                "value": 4.0,
+                "shap_value": -0.447942,
+                "direction": "decreases_risk",
+                "description": "4 prior transaction(s) in the last 24h lowered risk",
+                "value_readable": 4.0
+              }
+            ]
+          }
+        },
+        {
+          "tool": "similar_cases",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "0/5 nearest training-period cases were fraud",
+          "result": {
+            "source_split": "train_only",
+            "k": 5,
+            "fraud_count_in_similar": 0,
+            "fraud_rate_in_similar": 0.0,
+            "cases": [
+              {
+                "case_id": "TR-378506",
+                "is_fraud": 0,
+                "amt": 106.01,
+                "category": "entertainment",
+                "category_readable": "entertainment",
+                "hour": 14,
+                "distance_km": 87.6,
+                "amt_vs_past_avg": 1.89,
+                "tx_count_24h": 4,
+                "similarity_distance": 0.314
+              },
+              {
+                "case_id": "TR-139789",
+                "is_fraud": 0,
+                "amt": 79.86,
+                "category": "entertainment",
+                "category_readable": "entertainment",
+                "hour": 12,
+                "distance_km": 83.5,
+                "amt_vs_past_avg": 0.91,
+                "tx_count_24h": 4,
+                "similarity_distance": 0.375
+              },
+              {
+                "case_id": "TR-735170",
+                "is_fraud": 0,
+                "amt": 79.4,
+                "category": "entertainment",
+                "category_readable": "entertainment",
+                "hour": 12,
+                "distance_km": 82.8,
+                "amt_vs_past_avg": 0.98,
+                "tx_count_24h": 4,
+                "similarity_distance": 0.39
+              },
+              {
+                "case_id": "TR-555896",
+                "is_fraud": 0,
+                "amt": 66.41,
+                "category": "entertainment",
+                "category_readable": "entertainment",
+                "hour": 13,
+                "distance_km": 82.8,
+                "amt_vs_past_avg": 0.86,
+                "tx_count_24h": 3,
+                "similarity_distance": 0.492
+              },
+              {
+                "case_id": "TR-378168",
+                "is_fraud": 0,
+                "amt": 67.4,
+                "category": "entertainment",
+                "category_readable": "entertainment",
+                "hour": 12,
+                "distance_km": 86.7,
+                "amt_vs_past_avg": 1.04,
+                "tx_count_24h": 3,
+                "similarity_distance": 0.502
+              }
+            ]
+          }
+        }
+      ],
+      "report": {
+        "summary": "This $102.43 entertainment purchase is 1.76x the card's $58.36 past average.",
+        "evidence_for_fraud": [],
+        "evidence_against": [
+          "0 of 5 similar training cases were fraud."
+        ],
+        "recommendation": "Approve. The transaction amount, category, day of week, hour, and prior transactions in the last 24h all lowered fraud risk. Final decision: human analyst."
+      }
+    },
+    "TX-0199122": {
+      "case_id": "TX-0199122",
+      "model_name": "qwen3:8b",
+      "source_label": "Generated earlier by self-hosted open model (Qwen3 8B)",
+      "generated_at": "2026-12-22T18:12:42.477719+00:00",
+      "numeric_check_passed": true,
+      "tools_called_by_model": [
+        "card_history",
+        "shap_reasons",
+        "similar_cases"
+      ],
+      "tools_added_by_system": [],
+      "steps": [
+        {
+          "tool": "card_history",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "3513 prior tx(s), avg $83.75 (10.32x avg), 7 in last 24h",
+          "result": {
+            "card_id": "d7d84e1b30f1dcc6",
+            "prior_tx_count": 3513,
+            "current_amt": 864.37,
+            "past_avg_amt": 83.75,
+            "amount_vs_avg_ratio": 10.32,
+            "past_max_amt": 1855.18,
+            "tx_count_1h": 2,
+            "tx_count_24h": 7,
+            "secs_since_last_tx": 543,
+            "mins_since_last_tx": 9.1,
+            "hours_since_last_tx": 0.15,
+            "recent_transactions": [
+              {
+                "trans_date_trans_time": "2020-08-28 21:30:52",
+                "unix_time": 1377725452,
+                "amt": 86.01,
+                "category": "food_dining",
+                "category_readable": "food and dining",
+                "merchant": "fraud_Reinger, Weissnat and Strosin",
+                "lat": 33.5623,
+                "long": -112.0559,
+                "merch_lat": 33.901429,
+                "merch_long": -113.053095
+              },
+              {
+                "trans_date_trans_time": "2020-08-29 16:39:14",
+                "unix_time": 1377794354,
+                "amt": 81.75,
+                "category": "personal_care",
+                "category_readable": "personal care",
+                "merchant": "fraud_Baumbach Ltd",
+                "lat": 33.5623,
+                "long": -112.0559,
+                "merch_lat": 32.646372,
+                "merch_long": -112.196985
+              },
+              {
+                "trans_date_trans_time": "2020-08-30 04:02:32",
+                "unix_time": 1377835352,
+                "amt": 74.38,
+                "category": "grocery_net",
+                "category_readable": "online grocery",
+                "merchant": "fraud_Runolfsson and Sons",
+                "lat": 33.5623,
+                "long": -112.0559,
+                "merch_lat": 32.795134000000004,
+                "merch_long": -112.276182
+              },
+              {
+                "trans_date_trans_time": "2020-08-30 05:44:04",
+                "unix_time": 1377841444,
+                "amt": 8.67,
+                "category": "misc_pos",
+                "category_readable": "in-store miscellaneous",
+                "merchant": "fraud_Towne LLC",
+                "lat": 33.5623,
+                "long": -112.0559,
+                "merch_lat": 34.352906,
+                "merch_long": -111.150077
+              },
+              {
+                "trans_date_trans_time": "2020-08-30 06:35:40",
+                "unix_time": 1377844540,
+                "amt": 182.39,
+                "category": "grocery_pos",
+                "category_readable": "in-store grocery",
+                "merchant": "fraud_Doyle Ltd",
+                "lat": 33.5623,
+                "long": -112.0559,
+                "merch_lat": 33.610808,
+                "merch_long": -111.329424
+              },
+              {
+                "trans_date_trans_time": "2020-08-30 13:29:57",
+                "unix_time": 1377869397,
+                "amt": 69.1,
+                "category": "kids_pets",
+                "category_readable": "kids and pets",
+                "merchant": "fraud_Brown Inc",
+                "lat": 33.5623,
+                "long": -112.0559,
+                "merch_lat": 34.438217,
+                "merch_long": -111.734841
+              },
+              {
+                "trans_date_trans_time": "2020-08-30 14:43:26",
+                "unix_time": 1377873806,
+                "amt": 34.84,
+                "category": "home",
+                "category_readable": "home goods",
+                "merchant": "fraud_Kling, Howe and Schneider",
+                "lat": 33.5623,
+                "long": -112.0559,
+                "merch_lat": 33.036281,
+                "merch_long": -112.784055
+              },
+              {
+                "trans_date_trans_time": "2020-08-30 15:08:15",
+                "unix_time": 1377875295,
+                "amt": 9.05,
+                "category": "kids_pets",
+                "category_readable": "kids and pets",
+                "merchant": "fraud_Goyette-Gerhold",
+                "lat": 33.5623,
+                "long": -112.0559,
+                "merch_lat": 33.776062,
+                "merch_long": -112.893639
+              }
+            ]
+          }
+        },
+        {
+          "tool": "shap_reasons",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "score 0.0933 (9.33%) vs threshold 0.0691 -> FLAG",
+          "result": {
+            "case_id": "TX-0199122",
+            "risk_score": 0.093295,
+            "risk_score_pct": 9.33,
+            "threshold": 0.069095,
+            "threshold_pct": 6.91,
+            "decision": "flag",
+            "amt": 864.37,
+            "past_avg_amt": 83.75,
+            "amount_vs_avg_ratio": 10.32,
+            "category": "shopping_net",
+            "category_readable": "online shopping",
+            "hour": 15,
+            "distance_km": 71.1,
+            "top_reasons": [
+              {
+                "feature": "amt",
+                "value": 864.37,
+                "shap_value": 6.382496,
+                "direction": "increases_risk",
+                "description": "Transaction amount of $864.37 raised fraud risk",
+                "value_readable": 864.37
+              },
+              {
+                "feature": "hour",
+                "value": 15.0,
+                "shap_value": -2.13738,
+                "direction": "decreases_risk",
+                "description": "Transaction hour (15:00) lowered fraud risk",
+                "value_readable": 15.0
+              },
+              {
+                "feature": "category",
+                "value": "shopping_net",
+                "shap_value": -1.503232,
+                "direction": "decreases_risk",
+                "description": "Merchant category 'online shopping' lowered fraud risk",
+                "value_readable": "online shopping"
+              },
+              {
+                "feature": "day_of_week",
+                "value": 6.0,
+                "shap_value": -0.979787,
+                "direction": "decreases_risk",
+                "description": "Day of week (Sunday) lowered fraud risk",
+                "value_readable": 6.0
+              },
+              {
+                "feature": "age",
+                "value": 38.0,
+                "shap_value": -0.732239,
+                "direction": "decreases_risk",
+                "description": "Cardholder age (38 yrs) lowered fraud risk",
+                "value_readable": 38.0
+              }
+            ]
+          }
+        },
+        {
+          "tool": "similar_cases",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "4/5 nearest training-period cases were fraud",
+          "result": {
+            "source_split": "train_only",
+            "k": 5,
+            "fraud_count_in_similar": 4,
+            "fraud_rate_in_similar": 0.8,
+            "cases": [
+              {
+                "case_id": "TR-497444",
+                "is_fraud": 0,
+                "amt": 741.21,
+                "category": "misc_pos",
+                "category_readable": "in-store miscellaneous",
+                "hour": 17,
+                "distance_km": 64.4,
+                "amt_vs_past_avg": 13.21,
+                "tx_count_24h": 7,
+                "similarity_distance": 1.796
+              },
+              {
+                "case_id": "TR-683310",
+                "is_fraud": 1,
+                "amt": 918.05,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "hour": 23,
+                "distance_km": 78.6,
+                "amt_vs_past_avg": 12.91,
+                "tx_count_24h": 5,
+                "similarity_distance": 2.126
+              },
+              {
+                "case_id": "TR-201899",
+                "is_fraud": 1,
+                "amt": 815.38,
+                "category": "shopping_pos",
+                "category_readable": "in-store shopping",
+                "hour": 23,
+                "distance_km": 70.5,
+                "amt_vs_past_avg": 11.77,
+                "tx_count_24h": 5,
+                "similarity_distance": 2.17
+              },
+              {
+                "case_id": "TR-173185",
+                "is_fraud": 1,
+                "amt": 856.78,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "hour": 23,
+                "distance_km": 45.8,
+                "amt_vs_past_avg": 11.69,
+                "tx_count_24h": 3,
+                "similarity_distance": 2.193
+              },
+              {
+                "case_id": "TR-089933",
+                "is_fraud": 1,
+                "amt": 1014.39,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "hour": 23,
+                "distance_km": 53.1,
+                "amt_vs_past_avg": 13.65,
+                "tx_count_24h": 6,
+                "similarity_distance": 2.205
+              }
+            ]
+          }
+        }
+      ],
+      "report": {
+        "summary": "This $864.37 online shopping purchase is 10.32x the card's $83.75 past average.",
+        "evidence_for_fraud": [
+          "Transaction amount of $864.37 raised fraud risk",
+          "4 of 5 similar training cases were fraud."
+        ],
+        "evidence_against": [
+          "Transaction hour (15:00) lowered fraud risk"
+        ],
+        "recommendation": "Block. The transaction amount is significantly higher than the card's past average, and 4 of 5 similar cases were fraud, outweighing the risk-lowering factors. Final decision: human analyst."
+      }
+    },
+    "TX-0011666": {
+      "case_id": "TX-0011666",
+      "model_name": "qwen3:8b",
+      "source_label": "Generated earlier by self-hosted open model (Qwen3 8B)",
+      "generated_at": "2026-12-22T18:16:10.612004+00:00",
+      "numeric_check_passed": true,
+      "tools_called_by_model": [
+        "card_history",
+        "shap_reasons",
+        "similar_cases"
+      ],
+      "tools_added_by_system": [],
+      "steps": [
+        {
+          "tool": "card_history",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "5 prior tx(s), avg $233.37 (3.39x avg), 5 in last 24h",
+          "result": {
+            "card_id": "2f7d4cb59a40a4a5",
+            "prior_tx_count": 5,
+            "current_amt": 790.54,
+            "past_avg_amt": 233.37,
+            "amount_vs_avg_ratio": 3.39,
+            "past_max_amt": 315.45,
+            "tx_count_1h": 0,
+            "tx_count_24h": 5,
+            "secs_since_last_tx": 66615,
+            "mins_since_last_tx": 1110.2,
+            "hours_since_last_tx": 18.5,
+            "recent_transactions": [
+              {
+                "trans_date_trans_time": "2020-06-24 00:26:45",
+                "unix_time": 1372033605,
+                "amt": 315.45,
+                "category": "grocery_pos",
+                "category_readable": "in-store grocery",
+                "merchant": "fraud_DuBuque LLC",
+                "lat": 42.52,
+                "long": -78.6847,
+                "merch_lat": 42.385601,
+                "merch_long": -79.023729
+              },
+              {
+                "trans_date_trans_time": "2020-06-24 00:44:24",
+                "unix_time": 1372034664,
+                "amt": 279.78,
+                "category": "grocery_pos",
+                "category_readable": "in-store grocery",
+                "merchant": "fraud_Huel, Hammes and Witting",
+                "lat": 42.52,
+                "long": -78.6847,
+                "merch_lat": 41.898108,
+                "merch_long": -78.397992
+              },
+              {
+                "trans_date_trans_time": "2020-06-24 02:56:50",
+                "unix_time": 1372042610,
+                "amt": 287.38,
+                "category": "grocery_pos",
+                "category_readable": "in-store grocery",
+                "merchant": "fraud_Murray-Smitham",
+                "lat": 42.52,
+                "long": -78.6847,
+                "merch_lat": 42.012741,
+                "merch_long": -79.204228
+              },
+              {
+                "trans_date_trans_time": "2020-06-24 03:21:56",
+                "unix_time": 1372044116,
+                "amt": 276.4,
+                "category": "grocery_pos",
+                "category_readable": "in-store grocery",
+                "merchant": "fraud_Heidenreich PLC",
+                "lat": 42.52,
+                "long": -78.6847,
+                "merch_lat": 43.042593,
+                "merch_long": -79.05250799999999
+              },
+              {
+                "trans_date_trans_time": "2020-06-24 03:33:40",
+                "unix_time": 1372044820,
+                "amt": 7.82,
+                "category": "gas_transport",
+                "category_readable": "gas and transport",
+                "merchant": "fraud_Huels-Hahn",
+                "lat": 42.52,
+                "long": -78.6847,
+                "merch_lat": 41.864069,
+                "merch_long": -79.63338399999999
+              }
+            ]
+          }
+        },
+        {
+          "tool": "shap_reasons",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "score 0.9997 (99.97%) vs threshold 0.0691 -> FLAG",
+          "result": {
+            "case_id": "TX-0011666",
+            "risk_score": 0.999721,
+            "risk_score_pct": 99.97,
+            "threshold": 0.069095,
+            "threshold_pct": 6.91,
+            "decision": "flag",
+            "amt": 790.54,
+            "past_avg_amt": 233.37,
+            "amount_vs_avg_ratio": 3.39,
+            "category": "misc_net",
+            "category_readable": "online miscellaneous",
+            "hour": 22,
+            "distance_km": 81.2,
+            "top_reasons": [
+              {
+                "feature": "amt",
+                "value": 790.54,
+                "shap_value": 5.649541,
+                "direction": "increases_risk",
+                "description": "Transaction amount of $790.54 raised fraud risk",
+                "value_readable": 790.54
+              },
+              {
+                "feature": "hour",
+                "value": 22.0,
+                "shap_value": 3.033154,
+                "direction": "increases_risk",
+                "description": "Transaction hour (22:00) raised fraud risk",
+                "value_readable": 22.0
+              },
+              {
+                "feature": "secs_since_last_tx",
+                "value": 66615.0,
+                "shap_value": 1.211822,
+                "direction": "increases_risk",
+                "description": "Time since last card transaction (18.5 hours) raised risk",
+                "value_readable": 66615.0
+              },
+              {
+                "feature": "age",
+                "value": 61.0,
+                "shap_value": 1.182933,
+                "direction": "increases_risk",
+                "description": "Cardholder age (61 yrs) raised fraud risk",
+                "value_readable": 61.0
+              },
+              {
+                "feature": "day_of_week",
+                "value": 2.0,
+                "shap_value": -1.131621,
+                "direction": "decreases_risk",
+                "description": "Day of week (Wednesday) lowered fraud risk",
+                "value_readable": 2.0
+              }
+            ]
+          }
+        },
+        {
+          "tool": "similar_cases",
+          "status": "ok",
+          "source": "model",
+          "note": null,
+          "summary": "4/5 nearest training-period cases were fraud",
+          "result": {
+            "source_split": "train_only",
+            "k": 5,
+            "fraud_count_in_similar": 4,
+            "fraud_rate_in_similar": 0.8,
+            "cases": [
+              {
+                "case_id": "TR-893295",
+                "is_fraud": 1,
+                "amt": 799.71,
+                "category": "misc_net",
+                "category_readable": "online miscellaneous",
+                "hour": 23,
+                "distance_km": 46.5,
+                "amt_vs_past_avg": 2.0,
+                "tx_count_24h": 2,
+                "similarity_distance": 1.707
+              },
+              {
+                "case_id": "TR-027635",
+                "is_fraud": 1,
+                "amt": 893.91,
+                "category": "shopping_pos",
+                "category_readable": "in-store shopping",
+                "hour": 23,
+                "distance_km": 109.5,
+                "amt_vs_past_avg": 4.51,
+                "tx_count_24h": 3,
+                "similarity_distance": 1.886
+              },
+              {
+                "case_id": "TR-432097",
+                "is_fraud": 1,
+                "amt": 968.99,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "hour": 22,
+                "distance_km": 66.8,
+                "amt_vs_past_avg": 2.63,
+                "tx_count_24h": 4,
+                "similarity_distance": 2.018
+              },
+              {
+                "case_id": "TR-030184",
+                "is_fraud": 1,
+                "amt": 768.58,
+                "category": "shopping_pos",
+                "category_readable": "in-store shopping",
+                "hour": 22,
+                "distance_km": 103.9,
+                "amt_vs_past_avg": 5.93,
+                "tx_count_24h": 5,
+                "similarity_distance": 2.221
+              },
+              {
+                "case_id": "TR-061919",
+                "is_fraud": 0,
+                "amt": 606.96,
+                "category": "shopping_net",
+                "category_readable": "online shopping",
+                "hour": 21,
+                "distance_km": 85.2,
+                "amt_vs_past_avg": 5.85,
+                "tx_count_24h": 6,
+                "similarity_distance": 2.251
+              }
+            ]
+          }
+        }
+      ],
+      "report": {
+        "summary": "This $790.54 online miscellaneous purchase is 3.39x the card's $233.37 past average.",
+        "evidence_for_fraud": [
+          "Transaction amount of $790.54 raised fraud risk",
+          "Transaction hour (22:00) raised fraud risk",
+          "4 of 5 similar training cases were fraud."
+        ],
+        "evidence_against": [
+          "Day of week (Wednesday) lowered fraud risk"
+        ],
+        "recommendation": "Block. This transaction has a high risk score (99.97%) with multiple factors indicating fraud risk, including a large transaction amount, late hour, and age of cardholder. Final decision: human analyst."
+      }
+    }
+  }
 }

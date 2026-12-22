@@ -20,6 +20,7 @@ from shared.features import (
     build_feature_matrix_for_xgb,
     compute_single_features,
     format_shap_reasons,
+    readable_category,
 )
 
 
@@ -97,21 +98,37 @@ class ScoringEngine:
             return []
         return prior.to_dict(orient="records")
 
-    def summarize_card_history(self, card_id: str | None, before_unix_time: int, limit: int = 8) -> dict[str, Any]:
+    def summarize_card_history(
+        self,
+        card_id: str | None,
+        before_unix_time: int,
+        current_amt: float | None = None,
+        limit: int = 8,
+    ) -> dict[str, Any]:
         """Structured history summary used by the AI investigator tool and Case timeline."""
         prior = self.get_card_past_txs(card_id, before_unix_time)
         if not prior:
             return {
                 "card_id": card_id or "unknown",
                 "prior_tx_count": 0,
+                "current_amt": round(float(current_amt), 2) if current_amt is not None else None,
                 "past_avg_amt": 0.0,
+                "amount_vs_avg_ratio": 1.0,
                 "past_max_amt": 0.0,
                 "tx_count_1h": 0,
                 "tx_count_24h": 0,
                 "secs_since_last_tx": None,
+                "mins_since_last_tx": None,
+                "hours_since_last_tx": None,
                 "recent_transactions": [],
             }
         amts = [float(r["amt"]) for r in prior]
+        past_avg = float(np.mean(amts))
+        ratio = (
+            round(float(current_amt) / max(past_avg, 1e-6), 2)
+            if current_amt is not None
+            else 1.0
+        )
         ts_list = [int(r["unix_time"]) for r in prior]
         c1h = sum(1 for t in ts_list if t >= before_unix_time - 3600)
         c24h = sum(1 for t in ts_list if t >= before_unix_time - 86400)
@@ -122,6 +139,7 @@ class ScoringEngine:
                 "unix_time": int(r["unix_time"]),
                 "amt": round(float(r["amt"]), 2),
                 "category": str(r.get("category", "")),
+                "category_readable": readable_category(r.get("category", "")),
                 "merchant": str(r.get("merchant", "")),
                 "lat": float(r["lat"]) if "lat" in r and pd.notna(r["lat"]) else None,
                 "long": float(r["long"]) if "long" in r and pd.notna(r["long"]) else None,
@@ -133,11 +151,15 @@ class ScoringEngine:
         return {
             "card_id": card_id,
             "prior_tx_count": len(prior),
-            "past_avg_amt": round(float(np.mean(amts)), 2),
+            "current_amt": round(float(current_amt), 2) if current_amt is not None else None,
+            "past_avg_amt": round(past_avg, 2),
+            "amount_vs_avg_ratio": ratio,
             "past_max_amt": round(float(np.max(amts)), 2),
             "tx_count_1h": int(c1h),
             "tx_count_24h": int(c24h),
             "secs_since_last_tx": gap,
+            "mins_since_last_tx": round(gap / 60.0, 1),
+            "hours_since_last_tx": round(gap / 3600.0, 2),
             "recent_transactions": recent,
         }
 
@@ -221,6 +243,7 @@ class ScoringEngine:
                     "is_fraud": is_fraud,
                     "amt": round(float(row["amt"]), 2),
                     "category": str(row["category"]),
+                    "category_readable": readable_category(row["category"]),
                     "hour": int(float(row["hour"])),
                     "distance_km": round(float(row["distance_km"]), 1),
                     "amt_vs_past_avg": round(float(row["amt_vs_past_avg"]), 2),
@@ -245,7 +268,9 @@ class ScoringEngine:
         scored = self.score_feature_frame(feat_df)
         card_id = str(row["card_id"])
         unix_time = int(row["unix_time"])
-        history = self.summarize_card_history(card_id, unix_time, limit=10)
+        history = self.summarize_card_history(
+            card_id, unix_time, current_amt=float(row["amt"]), limit=10
+        )
         return {
             "case_id": str(row["case_id"]),
             "card_id": card_id,
@@ -306,11 +331,18 @@ class ScoringEngine:
         ]
         normal_id = str(legit_df.iloc[0]["case_id"]) if not legit_df.empty else str(self.replay_df.iloc[0]["case_id"])
         fraud_id = str(fraud_df.iloc[0]["case_id"]) if not fraud_df.empty else str(self.replay_df.iloc[-1]["case_id"])
-        # Additional curated showcase cases for saved Qwen reports
-        extra_frauds = [str(x) for x in fraud_df["case_id"].iloc[1:4].tolist()]
+        fp_df = self.replay_df[
+            (self.replay_df["model_score"] >= thr) & (self.replay_df["is_fraud"] == 0)
+        ].sort_values("model_score", ascending=True)
+        fp_id = str(fp_df.iloc[0]["case_id"]) if not fp_df.empty else None
+        extra_frauds = [str(x) for x in fraud_df["case_id"].iloc[1:3].tolist()]
         extra_legits = [str(x) for x in legit_df["case_id"].iloc[1:3].tolist()]
+        showcase = [normal_id, fraud_id, *extra_frauds, *extra_legits]
+        if fp_id and fp_id not in showcase:
+            showcase.append(fp_id)
         return {
             "normal_case_id": normal_id,
             "fraud_case_id": fraud_id,
-            "showcase_case_ids": [normal_id, fraud_id, *extra_frauds, *extra_legits],
+            "false_positive_case_id": fp_id,
+            "showcase_case_ids": showcase[:7],
         }

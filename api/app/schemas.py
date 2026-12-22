@@ -55,13 +55,16 @@ class InvestigateRequest(BaseModel):
 class AgentStep(BaseModel):
     tool: str
     status: Literal["ok", "error"]
+    source: Literal["model", "system"] = "model"
+    note: str | None = None
     summary: str
     result: dict[str, Any]
 
 
 class InvestigationReport(BaseModel):
     summary: str
-    evidence: list[str]
+    evidence_for_fraud: list[str]
+    evidence_against: list[str]
     recommendation: str
 
 
@@ -78,6 +81,8 @@ class InvestigateResponse(BaseModel):
     numeric_check_passed: bool = True
     retries_used: int = 0
     human_decision_required: bool = True
+    tools_called_by_model: list[str] = Field(default_factory=list)
+    tools_added_by_system: list[str] = Field(default_factory=list)
     steps: list[AgentStep]
     report: InvestigationReport
     simulated_data_notice: str

@@ -36,7 +36,8 @@ web/.next/
 web/out/
 web/dist/
 
-# Logs / OS
+# Logs / OS / local video recordings
+video/
 *.log
 .DS_Store
 Thumbs.db

@@ -69,6 +69,29 @@ ONE_HOUR_SECS = 3600
 ONE_DAY_SECS = 86400
 EPS = 1e-6
 
+READABLE_CATEGORIES: dict[str, str] = {
+    "entertainment": "entertainment",
+    "food_dining": "food and dining",
+    "gas_transport": "gas and transport",
+    "grocery_net": "online grocery",
+    "grocery_pos": "in-store grocery",
+    "health_fitness": "health and fitness",
+    "home": "home goods",
+    "kids_pets": "kids and pets",
+    "misc_net": "online miscellaneous",
+    "misc_pos": "in-store miscellaneous",
+    "personal_care": "personal care",
+    "shopping_net": "online shopping",
+    "shopping_pos": "in-store shopping",
+    "travel": "travel",
+}
+
+
+def readable_category(category: Any) -> str:
+    """Convert raw Sparkov category codes (e.g. shopping_net) to plain English."""
+    raw = str(category or "").strip()
+    return READABLE_CATEGORIES.get(raw, raw.replace("_", " "))
+
 
 def haversine_km(lat1: Any, lon1: Any, lat2: Any, lon2: Any) -> Any:
     """Great-circle distance in kilometers between cardholder and merchant."""
@@ -396,7 +419,7 @@ def _human_reason_text(feature: str, value: Any, shap_val: float) -> str:
             gap = f"{secs:.0f} seconds"
         return f"Time since last card transaction ({gap}) {direction} risk"
     if feature == "category":
-        label = str(value).replace("_", " ")
+        label = readable_category(value)
         return f"Merchant category '{label}' {direction} fraud risk"
     return f"Feature '{feature}' ({value}) {direction} fraud risk"
 

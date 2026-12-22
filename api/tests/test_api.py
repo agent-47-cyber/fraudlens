@@ -12,7 +12,14 @@ import pytest
 from fastapi.testclient import TestClient
 
 from api.app.config import Settings
-from api.app.investigator import strip_thinking, verify_report_numbers
+from api.app.investigator import (
+    ALL_TOOLS,
+    INVESTIGATOR_SYSTEM_PROMPT,
+    _run_single_tool,
+    strip_thinking,
+    verify_report_numbers,
+    verify_report_words,
+)
 from api.app.main import create_app
 
 
@@ -146,13 +153,15 @@ def test_investigate_template_and_saved_modes(client_ctx, tmp_path: Path):
     assert [s["tool"] for s in body["steps"]] == ["card_history", "shap_reasons", "similar_cases"]
     assert body["numeric_check_passed"] is True
 
-    # Saved mode with no saved report falls back to labelled SHAP template
-    r_saved_miss = client.post("/investigate", json={"case_id": cid, "mode": "saved"})
+    # Saved mode on an UNSAVED case falls back to labelled SHAP template
+    all_cases = client.get("/cases?limit=100").json()["cases"]
+    unsaved_cid = next(c["case_id"] for c in all_cases if c["case_id"] not in {"TX-0000076", "TX-0001956", "TX-0002650", "TX-0011666", "TX-0000264", "TX-0000276", "TX-0199122"})
+    r_saved_miss = client.post("/investigate", json={"case_id": unsaved_cid, "mode": "saved"})
     assert r_saved_miss.status_code == 200
     assert r_saved_miss.json()["source_label"] == "Generated from SHAP template"
     assert r_saved_miss.json()["fallback"] is True
 
-    # Saved mode WITH a saved Qwen report returns exact "Generated earlier by Qwen3 14B" label
+    # Saved mode WITH a saved Qwen report returns exact "self-hosted open model" label
     saved_dir = tmp_path / "artifacts_with_saved"
     saved_dir.mkdir()
     for p in Path("artifacts").iterdir():
@@ -162,10 +171,10 @@ def test_investigate_template_and_saved_modes(client_ctx, tmp_path: Path):
         json.dumps(
             {
                 "generated_at": "2026-12-22T15:00:00Z",
-                "model_name": "qwen3:14b",
+                "model_name": "qwen3:8b",
                 "cases": {
                     cid: {
-                        "model_name": "qwen3:14b",
+                        "model_name": "qwen3:8b",
                         "generated_at": "2026-12-22T15:00:00Z",
                         "report": body["report"],
                         "steps": body["steps"],
@@ -183,7 +192,7 @@ def test_investigate_template_and_saved_modes(client_ctx, tmp_path: Path):
     with TestClient(create_app(saved_cfg)) as sc:
         rs = sc.post("/investigate", json={"case_id": cid})
         assert rs.status_code == 200
-        assert rs.json()["source_label"] == "Generated earlier by Qwen3 14B"
+        assert rs.json()["source_label"] == "Generated earlier by self-hosted open model (Qwen3 8B)"
         assert rs.json()["fallback"] is False
 
 
@@ -191,15 +200,25 @@ def test_strip_thinking_and_numeric_verifier():
     raw = "<think>secret reasoning 999</think>\n{\"summary\": \"ok\"}"
     assert strip_thinking(raw) == '{"summary": "ok"}'
 
-    tools = {"shap_reasons": {"amt": 250.5, "risk_score": 0.85}}
+    tools = {"shap_reasons": {"amt": 74.52, "past_avg_amt": 96.05, "amount_vs_avg_ratio": 0.78, "risk_score": 0.85}}
     ok, miss = verify_report_numbers(
-        {"summary": "Amount $250.50 scored 85% risk.", "evidence": [], "recommendation": "Review."},
+        {
+            "summary": "This $74.52 purchase is 0.78x the $96.05 average (85% risk).",
+            "evidence_for_fraud": [],
+            "evidence_against": [],
+            "recommendation": "Approve. Low risk. Final decision: human analyst.",
+        },
         tools,
     )
     assert ok and miss == []
 
     bad_ok, bad_miss = verify_report_numbers(
-        {"summary": "Amount $999.99 scored 85% risk.", "evidence": [], "recommendation": "Review."},
+        {
+            "summary": "Amount $999.99 scored 85% risk.",
+            "evidence_for_fraud": [],
+            "evidence_against": [],
+            "recommendation": "Approve. Low risk. Final decision: human analyst.",
+        },
         tools,
     )
     assert not bad_ok and 999.99 in bad_miss
@@ -210,6 +229,8 @@ def test_live_ollama_tool_calling_retry_and_fallback(client_ctx):
     cid = client.get("/cases?limit=5").json()["demo_ids"]["fraud_case_id"]
     case = app.state.engine.get_case(cid)
     real_amt = f"{case['amt']:,.2f}"
+    real_avg = f"{case['card_history']['past_avg_amt']:,.2f}"
+    real_ratio = f"{case['card_history']['amount_vs_avg_ratio']:.2f}"
     real_score = f"{case['risk_score']:.4f}"
 
     # 1. Native tool call -> mismatch on attempt 1 (hallucinated 9876.54) -> clean retry succeeds!
@@ -233,8 +254,9 @@ def test_live_ollama_tool_calling_retry_and_fallback(client_ctx):
                     + json.dumps(
                         {
                             "summary": "Amount was $9,876.54 (hallucinated).",
-                            "evidence": ["Flagged."],
-                            "recommendation": "Review.",
+                            "evidence_for_fraud": ["Flagged."],
+                            "evidence_against": ["None."],
+                            "recommendation": "Block. Check card. Final decision: human analyst.",
                         }
                     )
                 ),
@@ -244,9 +266,13 @@ def test_live_ollama_tool_calling_retry_and_fallback(client_ctx):
             "message": {
                 "content": json.dumps(
                     {
-                        "summary": f"Transaction for ${real_amt} scored {real_score}.",
-                        "evidence": [f"Model score {real_score} exceeded threshold."],
-                        "recommendation": "Hold for human review before clearing.",
+                        "summary": f"This ${real_amt} online shopping transaction is {real_ratio}x the ${real_avg} card average.",
+                        "evidence_for_fraud": [
+                            f"Model score {real_score} exceeded threshold.",
+                            "5 of 5 similar training cases were fraud.",
+                        ],
+                        "evidence_against": ["Day of week (Sunday) lowered fraud risk."],
+                        "recommendation": "Block. Strong fraud signals warrant review. Final decision: human analyst.",
                     }
                 )
             }
@@ -261,6 +287,8 @@ def test_live_ollama_tool_calling_retry_and_fallback(client_ctx):
     assert d1["retries_used"] == 1
     assert d1["numeric_check_passed"] is True
     assert d1["risk_score"] == case["risk_score"]  # LLM never changes score
+    assert d1["tools_called_by_model"] == ["card_history", "shap_reasons", "similar_cases"]
+    assert d1["tools_added_by_system"] == []
     assert "HIDDEN_THOUGHT" not in json.dumps(d1)
     assert "never show" not in json.dumps(d1)
 
@@ -300,4 +328,166 @@ def test_investigate_stream_emits_steps_then_report(client_ctx):
     event_names = [e[0] for e in events]
     assert event_names == ["step", "step", "step", "report"]
     assert [e[1]["tool"] for e in events[:3]] == ["card_history", "shap_reasons", "similar_cases"]
+    assert all(e[1]["source"] == "system" and e[1]["note"] == "added by system" for e in events[:3])
+    assert events[3][1]["tools_called_by_model"] == []
+    assert events[3][1]["tools_added_by_system"] == ["card_history", "shap_reasons", "similar_cases"]
     assert events[3][1]["human_decision_required"] is True
+
+
+def test_system_prompt_contains_no_showcase_case_data():
+    forbidden_literals = [
+        "931.82",
+        "56.91",
+        "16.37",
+        "967.86",
+        "87.13",
+        "864.37",
+        "74.52",
+        "790.54",
+        "102.43",
+        "57.53",
+        "online shopping",
+    ]
+    low = INVESTIGATOR_SYSTEM_PROMPT.lower()
+    for val in forbidden_literals:
+        assert val.lower() not in low, f"Showcase literal leaked into system prompt: {val}"
+    for placeholder in ("<amount>", "<category>", "<ratio>", "<average>"):
+        assert placeholder in INVESTIGATOR_SYSTEM_PROMPT
+
+
+def test_verify_report_words_tx_0000276_category_shap_and_similar_cases(client_ctx):
+    _, app, _ = client_ctx
+    engine = app.state.engine
+    case_276 = engine.get_case("TX-0000276")
+    assert case_276["category"] == "entertainment"
+    cache: dict = {}
+    tool_results = {
+        name: _run_single_tool(engine, case_276, name, source="system", note=None, cache=cache)[0]
+        for name in ALL_TOOLS
+    }
+
+    # 1. Exact buggy TX-0000276 report (entertainment reported as online shopping, missing 0 of 5)
+    buggy = {
+        "summary": "This $102.43 online shopping purchase is 1.76x the card's $58.36 past average.",
+        "evidence_for_fraud": [],
+        "evidence_against": ["Transaction amount of $102.43 lowered fraud risk"],
+        "recommendation": "Approve. Low risk. Final decision: human analyst.",
+    }
+    ok_buggy, issues_buggy = verify_report_words(buggy, tool_results)
+    assert not ok_buggy
+    assert any("wrong category" in s and "online shopping" in s for s in issues_buggy)
+    assert any("0 of 5" in s for s in issues_buggy)
+
+    # 2. Inverted SHAP direction (category is decreases_risk on TX-0000276)
+    inverted = {
+        "summary": f"This ${case_276['amt']:,.2f} entertainment purchase is {tool_results['card_history']['amount_vs_avg_ratio']:.2f}x the card's ${tool_results['card_history']['past_avg_amt']:,.2f} past average.",
+        "evidence_for_fraud": ["Merchant category 'entertainment' raised fraud risk"],
+        "evidence_against": ["0 of 5 similar training cases were fraud."],
+        "recommendation": "Approve. Low risk. Final decision: human analyst.",
+    }
+    ok_inv, issues_inv = verify_report_words(inverted, tool_results)
+    assert not ok_inv
+    assert any("category" in s and "decreases_risk" in s for s in issues_inv)
+
+    # 3. Missing 4 of 5 similar fraud cases on TX-0199122 must fail
+    case_fp = engine.get_case("TX-0199122")
+    fp_cache: dict = {}
+    fp_tools = {
+        name: _run_single_tool(engine, case_fp, name, source="system", note=None, cache=fp_cache)[0]
+        for name in ALL_TOOLS
+    }
+    assert fp_tools["similar_cases"]["fraud_count_in_similar"] == 4
+    hiding_fp = {
+        "summary": f"This ${case_fp['amt']:,.2f} online shopping purchase is {fp_tools['card_history']['amount_vs_avg_ratio']:.2f}x the card's ${fp_tools['card_history']['past_avg_amt']:,.2f} past average.",
+        "evidence_for_fraud": [f"Transaction amount of ${case_fp['amt']:,.2f} raised fraud risk"],
+        "evidence_against": ["Merchant category 'online shopping' lowered fraud risk"],
+        "recommendation": "Approve. Offsetting factors lowered risk. Final decision: human analyst.",
+    }
+    ok_hide, issues_hide = verify_report_words(hiding_fp, fp_tools)
+    assert not ok_hide
+    assert any("4 of 5" in s and "evidence_for_fraud" in s for s in issues_hide)
+
+    # 4. Clean accurate TX-0000276 report passes both numeric & word checks
+    clean = {
+        "summary": f"This ${case_276['amt']:,.2f} entertainment purchase is {tool_results['card_history']['amount_vs_avg_ratio']:.2f}x the card's ${tool_results['card_history']['past_avg_amt']:,.2f} past average.",
+        "evidence_for_fraud": [],
+        "evidence_against": [
+            "Merchant category 'entertainment' lowered fraud risk",
+            "0 of 5 similar training cases were fraud.",
+        ],
+        "recommendation": "Approve. Low fraud risk and offsetting signals outweigh concerns. Final decision: human analyst.",
+    }
+    assert verify_report_numbers(clean, tool_results)[0] is True
+    assert verify_report_words(clean, tool_results) == (True, [])
+
+
+def test_live_stream_emits_only_model_called_tools_and_labels_system_additions(client_ctx):
+    client, app, _ = client_ctx
+    cid = "TX-0001956"
+    case = app.state.engine.get_case(cid)
+    cache: dict = {}
+    tool_results = {
+        name: _run_single_tool(app.state.engine, case, name, source="system", note=None, cache=cache)[0]
+        for name in ALL_TOOLS
+    }
+    hist = tool_results["card_history"]
+    real_amt = f"{case['amt']:,.2f}"
+    real_avg = f"{hist['past_avg_amt']:,.2f}"
+    real_ratio = f"{hist['amount_vs_avg_ratio']:.2f}"
+
+    # Qwen calls ONLY card_history & shap_reasons; skips similar_cases.
+    responses = [
+        {
+            "message": {
+                "content": "",
+                "tool_calls": [
+                    {"function": {"name": "card_history", "arguments": {}}},
+                    {"function": {"name": "shap_reasons", "arguments": {}}},
+                ],
+            }
+        },
+        {
+            "message": {
+                "content": "",
+                "tool_calls": [],
+            }
+        },
+        {
+            "message": {
+                "content": json.dumps(
+                    {
+                        "summary": f"This ${real_amt} online shopping purchase is {real_ratio}x the card's ${real_avg} past average.",
+                        "evidence_for_fraud": [
+                            f"Transaction amount of ${real_amt} raised fraud risk.",
+                            "5 of 5 similar training cases were fraud.",
+                        ],
+                        "evidence_against": ["Day of week (Sunday) lowered fraud risk."],
+                        "recommendation": "Block. High risk score and 5 of 5 similar training cases being fraud support holding it. Final decision: human analyst.",
+                    }
+                )
+            }
+        },
+    ]
+
+    with patch("api.app.investigator._call_ollama_chat", side_effect=responses):
+        with client.stream("GET", f"/investigate/{cid}/stream?mode=live") as resp:
+            assert resp.status_code == 200
+            events = []
+            current_event = None
+            for line in resp.iter_lines():
+                if line.startswith("event: "):
+                    current_event = line[7:].strip()
+                elif line.startswith("data: ") and current_event:
+                    events.append((current_event, json.loads(line[6:])))
+                    current_event = None
+
+    assert [e[0] for e in events] == ["step", "step", "step", "report"]
+    assert [(e[1]["tool"], e[1]["source"], e[1]["note"]) for e in events[:3]] == [
+        ("card_history", "model", None),
+        ("shap_reasons", "model", None),
+        ("similar_cases", "system", "added by system"),
+    ]
+    report_ev = events[3][1]
+    assert report_ev["fallback"] is False
+    assert report_ev["tools_called_by_model"] == ["card_history", "shap_reasons"]
+    assert report_ev["tools_added_by_system"] == ["similar_cases"]

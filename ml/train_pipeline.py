@@ -434,12 +434,10 @@ def run_training_pipeline(
         ).sort_values(["card_id", "unix_time"], kind="mergesort").reset_index(drop=True)
         card_hist_df.to_parquet(adir / "card_history.parquet", index=False)
 
-        # similar_cases.parquet (STRICTLY training-period rows only!)
+        # similar_cases.parquet (STRICTLY training-period rows, unbiased natural class ratio!)
         tr_meta = df_train.iloc[tr_idx].reset_index(drop=True)
-        fraud_pos = np.flatnonzero(y_train == 1)
-        legit_pos = np.flatnonzero(y_train == 0)
-        legit_sample = rng.choice(legit_pos, size=min(15000, len(legit_pos)), replace=False)
-        sim_idx = np.sort(np.concatenate([fraud_pos, legit_sample]))
+        sim_size = min(100_000, len(X_train))
+        sim_idx = np.sort(rng.choice(len(X_train), size=sim_size, replace=False))
         sim_df = X_train.iloc[sim_idx].copy().reset_index(drop=True)
         sim_df["category"] = sim_df["category"].astype(str)
         sim_df["is_fraud"] = y_train[sim_idx]

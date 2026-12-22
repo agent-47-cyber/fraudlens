@@ -11,6 +11,7 @@ from .features import (
     FORBIDDEN_COLUMNS,
     MODEL_FEATURE_NAMES,
     NUMERIC_FEATURES,
+    READABLE_CATEGORIES,
     SIMULATED_DATA_NOTICE,
     build_feature_matrix_for_xgb,
     compute_batch_features,
@@ -18,6 +19,7 @@ from .features import (
     format_shap_reasons,
     haversine_km,
     parse_unix_time,
+    readable_category,
 )
 
 __all__ = [
@@ -27,6 +29,7 @@ __all__ = [
     "FORBIDDEN_COLUMNS",
     "MODEL_FEATURE_NAMES",
     "NUMERIC_FEATURES",
+    "READABLE_CATEGORIES",
     "SIMULATED_DATA_NOTICE",
     "build_feature_matrix_for_xgb",
     "compute_batch_features",
@@ -34,4 +37,5 @@ __all__ = [
     "format_shap_reasons",
     "haversine_km",
     "parse_unix_time",
+    "readable_category",
 ]

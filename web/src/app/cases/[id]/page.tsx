@@ -13,6 +13,7 @@ import {
   fetchJson,
   formatMoney,
   formatPct,
+  readableCategory,
 } from "@/lib/api";
 
 export default function CaseDetailPage() {
@@ -130,7 +131,7 @@ export default function CaseDetailPage() {
             )}
           </div>
           <p className="text-sm text-muted">
-            {detail.trans_date_trans_time} · {detail.category} ·{" "}
+            {detail.trans_date_trans_time} · {readableCategory(detail.category)} ·{" "}
             {detail.merchant}
           </p>
         </div>
@@ -284,7 +285,7 @@ export default function CaseDetailPage() {
                       <td className="whitespace-nowrap py-2 pr-4 tabular-nums text-muted">
                         {h.trans_date_trans_time}
                       </td>
-                      <td className="py-2 pr-4 text-ink">{h.category}</td>
+                      <td className="py-2 pr-4 text-ink">{readableCategory(h.category)}</td>
                       <td className="py-2 pr-4 text-muted">{h.merchant}</td>
                       <td className="py-2 text-right tabular-nums text-ink">
                         {formatMoney(h.amt)}

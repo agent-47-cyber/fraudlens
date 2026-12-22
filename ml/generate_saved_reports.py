@@ -5,7 +5,7 @@ Usage:
   python -m ml.generate_saved_reports --base-url http://localhost:11434 --model qwen3:8b
 
 The saved JSON powers `LLM_MODE=saved` on the public deployment, labelling reports
-"Generated earlier by Qwen3 14B" (or whichever model produced them).
+"Generated earlier by self-hosted open model (Qwen3 8B)" (or whichever model produced them).
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from api.app.scoring import ScoringEngine
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate saved Qwen reports for FraudLens demo cases.")
     parser.add_argument("--base-url", default="http://localhost:11434", help="Ollama base URL")
-    parser.add_argument("--model", default="qwen3:14b", help="Ollama model name (e.g. qwen3:14b or qwen3:8b)")
+    parser.add_argument("--model", default="qwen3:8b", help="Ollama model name (e.g. qwen3:8b or qwen3:14b)")
     parser.add_argument("--artifacts-dir", default="artifacts", help="Path to artifacts directory")
     parser.add_argument("--out", default="artifacts/saved_reports.json", help="Output JSON path")
     args = parser.parse_args()
@@ -51,7 +51,15 @@ def main() -> None:
     for cid in demo_ids:
         res = investigate_case(engine, settings, cid, requested_mode="live")
         status = "FALLBACK" if res["fallback"] else "LIVE_OK"
-        print(f"  {cid}: {status} | numeric_ok={res['numeric_check_passed']} | retries={res['retries_used']}")
+        print(
+            f"  {cid}: {status} | numeric_ok={res['numeric_check_passed']} | retries={res['retries_used']} "
+            f"| model_tools={res['tools_called_by_model']} | system_tools={res['tools_added_by_system']}",
+            flush=True,
+        )
+        print(f"    SUMMARY: {res['report']['summary']}", flush=True)
+        print(f"    FOR:     {res['report']['evidence_for_fraud']}", flush=True)
+        print(f"    AGAINST: {res['report']['evidence_against']}", flush=True)
+        print(f"    REC:     {res['report']['recommendation']}", flush=True)
         if not res["fallback"]:
             saved_cases[cid] = {
                 "case_id": cid,
@@ -59,6 +67,8 @@ def main() -> None:
                 "source_label": f"Generated earlier by {format_model_label(args.model)}",
                 "generated_at": res["generated_at"],
                 "numeric_check_passed": res["numeric_check_passed"],
+                "tools_called_by_model": res["tools_called_by_model"],
+                "tools_added_by_system": res["tools_added_by_system"],
                 "steps": res["steps"],
                 "report": res["report"],
             }

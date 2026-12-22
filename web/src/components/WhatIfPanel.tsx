@@ -8,6 +8,7 @@ import {
   fetchJson,
   formatMoney,
   formatPct,
+  readableCategory,
 } from "@/lib/api";
 
 export function WhatIfPanel({ detail }: { detail: CaseDetail }) {
@@ -111,7 +112,7 @@ export function WhatIfPanel({ detail }: { detail: CaseDetail }) {
           >
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
-                {c}
+                {readableCategory(c)}
               </option>
             ))}
           </select>

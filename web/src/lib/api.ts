@@ -22,6 +22,28 @@ export const CATEGORIES = [
   "travel",
 ];
 
+export const READABLE_CATEGORIES: Record<string, string> = {
+  entertainment: "entertainment",
+  food_dining: "food and dining",
+  gas_transport: "gas and transport",
+  grocery_net: "online grocery",
+  grocery_pos: "in-store grocery",
+  health_fitness: "health and fitness",
+  home: "home goods",
+  kids_pets: "kids and pets",
+  misc_net: "online miscellaneous",
+  misc_pos: "in-store miscellaneous",
+  personal_care: "personal care",
+  shopping_net: "online shopping",
+  shopping_pos: "in-store shopping",
+  travel: "travel",
+};
+
+export function readableCategory(cat: string | null | undefined): string {
+  const key = String(cat || "").trim();
+  return READABLE_CATEGORIES[key] || key.replace(/_/g, " ");
+}
+
 export interface ShapReason {
   feature: string;
   value: string | number | null;
@@ -108,6 +130,8 @@ export interface ScoreResponse {
 export interface AgentStep {
   tool: string;
   status: "ok" | "error";
+  source?: "model" | "system";
+  note?: string | null;
   summary: string;
   result: Record<string, unknown>;
 }
@@ -125,10 +149,13 @@ export interface InvestigateResponse {
   numeric_check_passed: boolean;
   retries_used: number;
   human_decision_required: boolean;
+  tools_called_by_model?: string[];
+  tools_added_by_system?: string[];
   steps: AgentStep[];
   report: {
     summary: string;
-    evidence: string[];
+    evidence_for_fraud: string[];
+    evidence_against: string[];
     recommendation: string;
   };
   simulated_data_notice: string;
