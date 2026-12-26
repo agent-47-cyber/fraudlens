@@ -10,7 +10,7 @@ if (-not (Test-Path (Join-Path $WebDir "node_modules"))) {
     throw "Web dependencies missing. Run 'npm install' inside $WebDir."
 }
 
-# Detect local Ollama if LLM_MODE is not explicitly configured in .env or environment
+# Detect self-hosted open model Ollama endpoint if LLM_MODE is not explicitly configured in .env or environment
 $EnvFile = Join-Path $RepoRoot ".env"
 $HasExplicitMode = [bool]$env:LLM_MODE
 if (-not $HasExplicitMode -and (Test-Path $EnvFile)) {

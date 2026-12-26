@@ -118,6 +118,7 @@ export interface CaseDetail extends FeedCase {
   bias: number;
   card_history: CardHistory;
   audit_history: AuditEntry[];
+  public_demo?: boolean;
   simulated_data_notice: string;
 }
 
@@ -244,6 +245,7 @@ export interface HealthResponse {
   default_threshold: number;
   llm_mode: string;
   llm_model: string;
+  public_demo?: boolean;
   saved_reports_count: number;
   simulated_data_notice: string;
 }

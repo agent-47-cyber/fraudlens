@@ -24,6 +24,7 @@ export default function CaseDetailPage() {
   const isDemo = searchParams.get("demo") === "1";
 
   const [detail, setDetail] = useState<CaseDetail | null>(null);
+  const [sessionAudit, setSessionAudit] = useState<AuditEntry[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [analyst, setAnalyst] = useState("analyst");
   const [note, setNote] = useState("");
@@ -39,6 +40,18 @@ export default function CaseDetailPage() {
         `/cases/${encodeURIComponent(caseId)}`
       );
       setDetail(data);
+      if (data.public_demo && typeof window !== "undefined") {
+        try {
+          const raw = window.sessionStorage.getItem(
+            `fraudlens_demo_audit:${data.case_id}`
+          );
+          setSessionAudit(raw ? (JSON.parse(raw) as AuditEntry[]) : []);
+        } catch {
+          setSessionAudit([]);
+        }
+      } else {
+        setSessionAudit([]);
+      }
       setError(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load case.");
@@ -53,6 +66,7 @@ export default function CaseDetailPage() {
     if (!detail) return;
     setSaving(true);
     setFeedback(null);
+    const isPublicDemo = Boolean(detail.public_demo);
     try {
       const entry = await fetchJson<AuditEntry>(
         `/cases/${encodeURIComponent(detail.case_id)}/decision`,
@@ -60,19 +74,46 @@ export default function CaseDetailPage() {
           method: "POST",
           body: JSON.stringify({
             action,
-            analyst: analyst.trim() || "analyst",
-            note: note.trim(),
+            analyst: isPublicDemo
+              ? "demo-visitor"
+              : analyst.trim() || "analyst",
+            note: isPublicDemo ? "" : note.trim(),
           }),
         }
       );
-      setDetail((prev) =>
-        prev
-          ? { ...prev, audit_history: [entry, ...prev.audit_history] }
-          : prev
-      );
-      setNote("");
-      if (action === "block") setDemoBlocked(true);
-      setFeedback(`Recorded human decision: ${action.toUpperCase()} (#${entry.id})`);
+      if (isPublicDemo) {
+        const localEntry: AuditEntry = {
+          ...entry,
+          id: Date.now(),
+          analyst: "You (this tab)",
+          note: "",
+        };
+        setSessionAudit((prev) => {
+          const next = [localEntry, ...prev];
+          try {
+            window.sessionStorage.setItem(
+              `fraudlens_demo_audit:${detail.case_id}`,
+              JSON.stringify(next)
+            );
+          } catch {}
+          return next;
+        });
+        if (action === "block") setDemoBlocked(true);
+        setFeedback(
+          `Recorded ${action.toUpperCase()} in this browser session only.`
+        );
+      } else {
+        setDetail((prev) =>
+          prev
+            ? { ...prev, audit_history: [entry, ...prev.audit_history] }
+            : prev
+        );
+        setNote("");
+        if (action === "block") setDemoBlocked(true);
+        setFeedback(
+          `Recorded human decision: ${action.toUpperCase()} (#${entry.id})`
+        );
+      }
     } catch (err) {
       setFeedback(
         err instanceof Error ? err.message : "Failed to save decision."
@@ -104,6 +145,10 @@ export default function CaseDetailPage() {
   }
 
   const isFlag = detail.decision === "flag";
+  const isPublicDemo = Boolean(detail.public_demo);
+  const visibleAuditHistory = isPublicDemo
+    ? sessionAudit
+    : detail.audit_history;
 
   return (
     <div className="space-y-6">
@@ -177,27 +222,39 @@ export default function CaseDetailPage() {
       {/* Analyst decision controls */}
       <section className="rounded-lg border border-line bg-panel p-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="grid flex-1 gap-3 sm:grid-cols-2">
-            <label className="text-xs text-muted">
-              Analyst
-              <input
-                type="text"
-                value={analyst}
-                onChange={(e) => setAnalyst(e.target.value)}
-                className="mt-1 w-full rounded-md border border-line bg-elev px-3 py-2 text-sm text-ink outline-none focus:border-accent"
-              />
-            </label>
-            <label className="text-xs text-muted">
-              Decision note (optional)
-              <input
-                type="text"
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                placeholder="Reason for approve/block"
-                className="mt-1 w-full rounded-md border border-line bg-elev px-3 py-2 text-sm text-ink outline-none focus:border-accent"
-              />
-            </label>
-          </div>
+          {isPublicDemo ? (
+            <div className="flex-1 space-y-1">
+              <div className="text-sm font-semibold text-ink">
+                Human Analyst Decision
+              </div>
+              <p className="text-xs text-muted">
+                Public demo: free-text notes are disabled, and your Approve or
+                Block choices stay in this browser tab only.
+              </p>
+            </div>
+          ) : (
+            <div className="grid flex-1 gap-3 sm:grid-cols-2">
+              <label className="text-xs text-muted">
+                Analyst
+                <input
+                  type="text"
+                  value={analyst}
+                  onChange={(e) => setAnalyst(e.target.value)}
+                  className="mt-1 w-full rounded-md border border-line bg-elev px-3 py-2 text-sm text-ink outline-none focus:border-accent"
+                />
+              </label>
+              <label className="text-xs text-muted">
+                Decision note (optional)
+                <input
+                  type="text"
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  placeholder="Reason for approve/block"
+                  className="mt-1 w-full rounded-md border border-line bg-elev px-3 py-2 text-sm text-ink outline-none focus:border-accent"
+                />
+              </label>
+            </div>
+          )}
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -300,13 +357,13 @@ export default function CaseDetailPage() {
       </section>
 
       {/* Case audit log */}
-      {detail.audit_history.length > 0 && (
+      {visibleAuditHistory.length > 0 && (
         <section className="rounded-lg border border-line bg-panel p-5">
           <h2 className="mb-3 text-base font-semibold text-ink">
-            Case Audit Log
+            {isPublicDemo ? "Case Audit Log (This Browser Session)" : "Case Audit Log"}
           </h2>
           <div className="space-y-2 text-sm">
-            {detail.audit_history.map((a) => (
+            {visibleAuditHistory.map((a) => (
               <div
                 key={a.id}
                 className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-elev px-3 py-2"
@@ -322,7 +379,9 @@ export default function CaseDetailPage() {
                     {a.action}
                   </span>
                   <span className="text-ink">{a.analyst}</span>
-                  <span className="text-muted">{a.note || "No note"}</span>
+                  {!isPublicDemo && (
+                    <span className="text-muted">{a.note || "No note"}</span>
+                  )}
                 </div>
                 <span className="text-xs tabular-nums text-muted">
                   {new Date(a.created_at).toLocaleString()}

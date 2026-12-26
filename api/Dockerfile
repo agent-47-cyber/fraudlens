@@ -4,8 +4,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app \
     LLM_MODE=saved \
+    PUBLIC_DEMO=true \
     LLM_BASE_URL=http://localhost:11434 \
-    LLM_MODEL=qwen3:14b \
+    LLM_MODEL=qwen3:8b \
     ARTIFACTS_DIR=/app/artifacts \
     AUDIT_DB_PATH=/app/data/audit.db
 
@@ -29,4 +30,4 @@ RUN mkdir -p /app/data
 
 EXPOSE 8000
 
-CMD ["uvicorn", "api.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn api.app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

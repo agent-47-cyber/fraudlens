@@ -70,6 +70,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <span className="rounded-md border border-line bg-elev px-2.5 py-1 font-medium text-muted">
               Simulated Data
             </span>
+            {health?.public_demo && (
+              <span className="rounded-md border border-accent/50 bg-elev px-2.5 py-1 font-medium text-accent">
+                Public Demo
+              </span>
+            )}
             {health ? (
               <span className="rounded-md border border-line bg-elev px-2.5 py-1 tabular-nums text-ink">
                 {health.champion_model} · LLM: {health.llm_mode}

@@ -6,7 +6,7 @@ scikit-learn==1.6.1
 xgboost==2.1.4
 pyarrow==19.0.1
 
-# FastAPI serving & HTTP client for local Ollama native /api/chat
+# FastAPI serving & HTTP client for self-hosted open model Ollama native /api/chat
 fastapi==0.115.8
 uvicorn[standard]==0.34.0
 httpx==0.28.1

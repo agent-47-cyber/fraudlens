@@ -1,7 +1,7 @@
 # FraudLens Model Card
 
 ## Model Details
-- **Champion Model:** `xgboost_smotenc` (`XGBoost 2.1.4`, native JSON `artifacts/model.json`, `3.64 MB`)
+- **Champion Model:** `xgboost_smotenc` (`XGBoost 2.1.4`, native JSON `artifacts/model.json`, `3.64 MB` — **selected by validation PR-AUC** `0.9458` vs `0.9400`, with its `0.0691` decision threshold locked separately by validation dollar cost)
 - **Comparison Baselines:** `logistic_regression` (balanced, One-Hot + StandardScaler), `xgboost` (`scale_pos_weight`)
 - **Features (10 total, from `shared/features.py`):**
   - Numeric (9): `amt`, `hour`, `day_of_week`, `age`, `distance_km`, `amt_vs_past_avg`, `tx_count_1h`, `tx_count_24h`, `secs_since_last_tx`
@@ -43,9 +43,9 @@
 | Total Cost | `$224,763.66` | `$50,096.98` | **`$43,364.61`** |
 
 ## Why the Champion Threshold Is `0.0691`
-Two factors explain why `0.0691` minimizes dollar cost on `val_thresh` (and beats `0.50`):
-1. **Asymmetric dollar loss:** A single missed fraud costs the full transaction amount (often `$300–$1,000+`), whereas a false alarm costs a fixed `$15` review fee.
-2. **SMOTENC training shift:** Oversampling minority fraud to ~9.1% changes score calibration relative to the real `~0.6%` base rate. Cost-based threshold tuning on **unresampled** `val_thresh` corrects the decision boundary without distorting test evaluation.
+Validation PR-AUC picked the champion model (`0.9458` vs `0.9400`), while dollar cost on **unresampled** `val_thresh` picked each model's decision threshold. Two factors explain how `0.0691` emerges for `xgboost_smotenc` (compared with `0.5271` for baseline `xgboost` and `0.50` default):
+1. **Asymmetric dollar loss:** A single missed fraud costs the full transaction amount (often `$300–$1,000+`), whereas a false alarm costs a fixed `$15` review fee — pulling the cost-optimal cutoff well below `0.50`.
+2. **SMOTENC score inflation vs `scale_pos_weight`:** Oversampling minority fraud from `0.58%` to `~9.1%` (`sampling_strategy=0.1`) **inflates** raw predicted scores relative to the true `0.58%` base rate (though far less aggressively than baseline `xgboost`'s `scale_pos_weight ≈ 167`, which corresponds to an ~50% effective positive prior and thus requires a `0.5271` cutoff). Selecting the threshold on **unresampled** `val_thresh` aligns the decision boundary to real validation costs without touching `fraudTest`.
 
 ## Known Weaknesses & Failure Modes
 1. **Synthetic distribution:** Sparkov simulates stereotyped fraud bursts (high amount, late hours, `shopping_net`), so `0.9099` PR-AUC would likely degrade on real-world adversarial fraud.

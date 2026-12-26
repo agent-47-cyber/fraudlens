@@ -17,6 +17,10 @@ def _parse_origins(raw: str) -> list[str]:
     return origins or ["http://localhost:3000"]
 
 
+def _parse_bool(raw: str) -> bool:
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
 @dataclass(frozen=True)
 class Settings:
     llm_mode: str = os.getenv("LLM_MODE", "live").strip().lower()
@@ -30,6 +34,7 @@ class Settings:
     investigate_rate_limit: int = int(os.getenv("INVESTIGATE_RATE_LIMIT", "10"))
     investigate_rate_window_seconds: int = int(os.getenv("INVESTIGATE_RATE_WINDOW_SECONDS", "60"))
     cors_origins: tuple[str, ...] = tuple(_parse_origins(os.getenv("CORS_ORIGINS", "http://localhost:3000")))
+    public_demo: bool = False
 
 
 def get_settings() -> Settings:
@@ -45,4 +50,5 @@ def get_settings() -> Settings:
         investigate_rate_limit=int(os.getenv("INVESTIGATE_RATE_LIMIT", "10")),
         investigate_rate_window_seconds=int(os.getenv("INVESTIGATE_RATE_WINDOW_SECONDS", "60")),
         cors_origins=tuple(_parse_origins(os.getenv("CORS_ORIGINS", "http://localhost:3000"))),
+        public_demo=_parse_bool(os.getenv("PUBLIC_DEMO", "false")),
     )

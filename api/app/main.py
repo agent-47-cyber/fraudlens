@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import time
 from collections import defaultdict, deque
+from datetime import datetime, timezone
 from threading import Lock
 from typing import Any
 
@@ -100,6 +101,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
             "default_threshold": engine.default_threshold,
             "llm_mode": cfg.llm_mode,
             "llm_model": cfg.llm_model,
+            "public_demo": cfg.public_demo,
             "saved_reports_count": len(saved.get("cases") or {}),
             "simulated_data_notice": SIMULATED_DATA_NOTICE,
         }
@@ -153,7 +155,10 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         case = engine.get_case(case_id)
         if case is None:
             raise HTTPException(status_code=404, detail=f"Case {case_id} not found")
-        case["audit_history"] = audit_store.list_decisions(case_id=case_id, limit=25)
+        case["public_demo"] = cfg.public_demo
+        case["audit_history"] = (
+            [] if cfg.public_demo else audit_store.list_decisions(case_id=case_id, limit=25)
+        )
         case["simulated_data_notice"] = SIMULATED_DATA_NOTICE
         return case
 
@@ -205,6 +210,16 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         case = engine.get_case(case_id)
         if case is None:
             raise HTTPException(status_code=404, detail=f"Case {case_id} not found")
+        if cfg.public_demo:
+            return {
+                "id": 0,
+                "case_id": case_id,
+                "action": payload.action,
+                "analyst": "demo-visitor",
+                "note": "",
+                "model_score": float(case["risk_score"]),
+                "created_at": datetime.now(timezone.utc).isoformat(),
+            }
         return audit_store.record_decision(
             case_id=case_id,
             action=payload.action,
@@ -218,6 +233,8 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         case_id: str | None = Query(default=None),
         limit: int = Query(default=100, ge=1, le=500),
     ) -> dict[str, Any]:
+        if cfg.public_demo:
+            return {"entries": []}
         return {"entries": audit_store.list_decisions(case_id=case_id, limit=limit)}
 
     @app.get("/model/metrics")

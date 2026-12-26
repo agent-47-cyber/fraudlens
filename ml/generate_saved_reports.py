@@ -1,7 +1,6 @@
 """Generate real saved Qwen investigator reports for all FraudLens demo/showcase cases.
 
 Usage:
-  python -m ml.generate_saved_reports --base-url http://localhost:11434 --model qwen3:14b
   python -m ml.generate_saved_reports --base-url http://localhost:11434 --model qwen3:8b
 
 The saved JSON powers `LLM_MODE=saved` on the public deployment, labelling reports
@@ -23,7 +22,7 @@ from api.app.scoring import ScoringEngine
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate saved Qwen reports for FraudLens demo cases.")
     parser.add_argument("--base-url", default="http://localhost:11434", help="Ollama base URL")
-    parser.add_argument("--model", default="qwen3:8b", help="Ollama model name (e.g. qwen3:8b or qwen3:14b)")
+    parser.add_argument("--model", default="qwen3:8b", help="Ollama model name (default: qwen3:8b)")
     parser.add_argument("--artifacts-dir", default="artifacts", help="Path to artifacts directory")
     parser.add_argument("--out", default="artifacts/saved_reports.json", help="Output JSON path")
     args = parser.parse_args()

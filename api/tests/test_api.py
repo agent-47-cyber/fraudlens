@@ -28,7 +28,7 @@ def client_ctx(tmp_path: Path):
     cfg = Settings(
         llm_mode="template",
         llm_base_url="http://localhost:11434",
-        llm_model="qwen3:14b",
+        llm_model="qwen3:8b",
         llm_num_ctx=8192,
         llm_timeout_seconds=5.0,
         review_fee=15.0,
@@ -568,3 +568,52 @@ def test_verify_report_words_rejects_no_mitigating_contradiction_and_bad_shap_or
         "recommendation": "Block. High risk score (96.37%) and 5 of 5 similar training cases were fraud. Final decision: human analyst.",
     }
     assert verify_report_words(good, tools) == (True, [])
+
+
+def test_public_demo_disables_notes_and_isolates_visitor_decisions(tmp_path: Path):
+    audit_db = tmp_path / "public_demo_audit.db"
+    cfg = Settings(
+        llm_mode="saved",
+        llm_model="qwen3:8b",
+        artifacts_dir=Path("artifacts"),
+        audit_db_path=audit_db,
+        public_demo=True,
+    )
+    app = create_app(cfg)
+    with TestClient(app) as client:
+        h = client.get("/health").json()
+        assert h["public_demo"] is True
+        assert h["llm_mode"] == "saved"
+
+        cid = "TX-0001956"
+        # Visitor A submits a decision attempting to inject custom analyst & free-text note
+        r = client.post(
+            f"/cases/{cid}/decision",
+            json={"action": "block", "analyst": "visitor_a", "note": "Unsolicited public text"},
+        )
+        assert r.status_code == 200
+        entry = r.json()
+        assert entry["action"] == "block"
+        assert entry["analyst"] == "demo-visitor"
+        assert entry["note"] == ""
+
+        # Visitor B fetches the same case and global audit log — sees zero decisions from Visitor A
+        detail = client.get(f"/cases/{cid}").json()
+        assert detail["public_demo"] is True
+        assert detail["audit_history"] == []
+        assert client.get(f"/audit?case_id={cid}").json()["entries"] == []
+        assert app.state.audit_store.list_decisions() == []
+
+
+def test_similar_cases_pool_after_fix_is_unbiased():
+    from ml.compare_similar_cases_bug import evaluate_similar_pool
+
+    replay_df = pd.read_parquet("artifacts/test_replay.parquet")
+    after_df = pd.read_parquet("artifacts/similar_cases.parquet")
+    stats = evaluate_similar_pool(after_df, replay_df, k=5)
+    assert stats["pool_rows"] == 100_000
+    assert stats["pool_frauds"] == 586
+    assert stats["legit_total"] == 1_800
+    assert stats["fraud_total"] == 200
+    assert stats["legit_with_1plus_fraud"] == 15
+    assert stats["fraud_with_3plus_fraud"] == 79
