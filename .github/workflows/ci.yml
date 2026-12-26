@@ -28,7 +28,7 @@ jobs:
           pip install -r requirements-ml.txt -r api/requirements.txt
 
       - name: Run leakage, parity, and API test suites
-        run: pytest -v ml/tests/ api/tests/
+        run: python -m pytest -v ml/tests/ api/tests/
 
   web-build:
     name: Next.js Typecheck & Production Build
